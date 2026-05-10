@@ -1,0 +1,10 @@
+default: fail
+specializations:
+- - LblJSONList{}
+  - action:
+    - 15023
+    - - - ['0', '1']
+        - STRING.String
+  - [STRING.String]
+sort: STRING.String
+occurrence: ['1']

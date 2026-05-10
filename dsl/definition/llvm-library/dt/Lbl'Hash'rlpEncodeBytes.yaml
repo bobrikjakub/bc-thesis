@@ -1,0 +1,44 @@
+args:
+- - &id001 ['1']
+  - BYTES.Bytes
+next:
+  default: null
+  specializations:
+  - - '1'
+    - action:
+      - 15025
+      - - - *id001
+          - BYTES.Bytes
+    - []
+  - - '0'
+    - args:
+      - - *id001
+        - BYTES.Bytes
+      next:
+        default: null
+        specializations:
+        - - '1'
+          - action:
+            - 15027
+            - - - *id001
+                - BYTES.Bytes
+          - []
+        - - '0'
+          - action:
+            - 15026
+            - - - *id001
+                - BYTES.Bytes
+          - []
+        bitwidth: 1
+        sort: BOOL.Bool
+        occurrence: &id002 [side_condition_15027]
+      function: side_condition_15027
+      sort: BOOL.Bool
+      occurrence: *id002
+    - []
+  bitwidth: 1
+  sort: BOOL.Bool
+  occurrence: &id003 [side_condition_15025]
+function: side_condition_15025
+sort: BOOL.Bool
+occurrence: *id003

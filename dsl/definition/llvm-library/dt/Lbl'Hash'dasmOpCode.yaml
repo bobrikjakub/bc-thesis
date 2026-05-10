@@ -1,0 +1,1288 @@
+args:
+- - &id001 ['1']
+  - INT.Int
+next:
+  default: &id003
+    action:
+    - 14682
+    - - - &id002 ['2']
+        - STRING.String
+      - - *id001
+        - INT.Int
+  specializations:
+  - - '0'
+    - action:
+      - 14683
+      - - - *id002
+          - STRING.String
+    - []
+  - - '1'
+    - args:
+      - - *id001
+        - INT.Int
+      - - [lit, '0', MINT.MInt 64]
+        - MINT.MInt 64
+      next:
+        default: *id003
+        specializations:
+        - - '117'
+          - action:
+            - 14704
+            - - - *id002
+                - STRING.String
+          - []
+        - - '131'
+          - action:
+            - 14718
+            - - - *id002
+                - STRING.String
+          - []
+        - - '98'
+          - action:
+            - 14831
+            - - - *id002
+                - STRING.String
+          - []
+        - - '113'
+          - action:
+            - 14700
+            - - - *id002
+                - STRING.String
+          - []
+        - - '67'
+          - action:
+            - 14801
+            - - - *id002
+                - STRING.String
+          - []
+        - - '120'
+          - action:
+            - 14707
+            - - - *id002
+                - STRING.String
+          - []
+        - - '153'
+          - action:
+            - 14740
+            - - - *id002
+                - STRING.String
+          - []
+        - - '93'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14826
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id004 [side_condition_14826]
+            function: side_condition_14826
+            sort: BOOL.Bool
+            occurrence: *id004
+          - []
+        - - '158'
+          - action:
+            - 14745
+            - - - *id002
+                - STRING.String
+          - []
+        - - '142'
+          - action:
+            - 14729
+            - - - *id002
+                - STRING.String
+          - []
+        - - '147'
+          - action:
+            - 14734
+            - - - *id002
+                - STRING.String
+          - []
+        - - '66'
+          - action:
+            - 14800
+            - - - *id002
+                - STRING.String
+          - []
+        - - '89'
+          - action:
+            - 14821
+            - - - *id002
+                - STRING.String
+          - []
+        - - '51'
+          - action:
+            - 14784
+            - - - *id002
+                - STRING.String
+          - []
+        - - '8'
+          - action:
+            - 14811
+            - - - *id002
+                - STRING.String
+          - []
+        - - '73'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14809
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id005 [side_condition_14809]
+            function: side_condition_14809
+            sort: BOOL.Bool
+            occurrence: *id005
+          - []
+        - - '164'
+          - action:
+            - 14752
+            - - - *id002
+                - STRING.String
+          - []
+        - - '124'
+          - action:
+            - 14711
+            - - - *id002
+                - STRING.String
+          - []
+        - - '84'
+          - action:
+            - 14816
+            - - - *id002
+                - STRING.String
+          - []
+        - - '19'
+          - action:
+            - 14755
+            - - - *id002
+                - STRING.String
+          - []
+        - - '100'
+          - action:
+            - 14686
+            - - - *id002
+                - STRING.String
+          - []
+        - - '23'
+          - action:
+            - 14760
+            - - - *id002
+                - STRING.String
+          - []
+        - - '62'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14796
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id006 [side_condition_14796]
+            function: side_condition_14796
+            sort: BOOL.Bool
+            occurrence: *id006
+          - []
+        - - '135'
+          - action:
+            - 14722
+            - - - *id002
+                - STRING.String
+          - []
+        - - '128'
+          - action:
+            - 14715
+            - - - *id002
+                - STRING.String
+          - []
+        - - '4'
+          - action:
+            - 14779
+            - - - *id002
+                - STRING.String
+          - []
+        - - '121'
+          - action:
+            - 14708
+            - - - *id002
+                - STRING.String
+          - []
+        - - '88'
+          - action:
+            - 14820
+            - - - *id002
+                - STRING.String
+          - []
+        - - '110'
+          - action:
+            - 14697
+            - - - *id002
+                - STRING.String
+          - []
+        - - '141'
+          - action:
+            - 14728
+            - - - *id002
+                - STRING.String
+          - []
+        - - '139'
+          - action:
+            - 14726
+            - - - *id002
+                - STRING.String
+          - []
+        - - '132'
+          - action:
+            - 14719
+            - - - *id002
+                - STRING.String
+          - []
+        - - '11'
+          - action:
+            - 14696
+            - - - *id002
+                - STRING.String
+          - []
+        - - '104'
+          - action:
+            - 14690
+            - - - *id002
+                - STRING.String
+          - []
+        - - '90'
+          - action:
+            - 14823
+            - - - *id002
+                - STRING.String
+          - []
+        - - '9'
+          - action:
+            - 14822
+            - - - *id002
+                - STRING.String
+          - []
+        - - '250'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14769
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id007 [side_condition_14769]
+            function: side_condition_14769
+            sort: BOOL.Bool
+            occurrence: *id007
+          - []
+        - - '22'
+          - action:
+            - 14759
+            - - - *id002
+                - STRING.String
+          - []
+        - - '56'
+          - action:
+            - 14789
+            - - - *id002
+                - STRING.String
+          - []
+        - - '55'
+          - action:
+            - 14788
+            - - - *id002
+                - STRING.String
+          - []
+        - - '163'
+          - action:
+            - 14751
+            - - - *id002
+                - STRING.String
+          - []
+        - - '26'
+          - action:
+            - 14773
+            - - - *id002
+                - STRING.String
+          - []
+        - - '134'
+          - action:
+            - 14721
+            - - - *id002
+                - STRING.String
+          - []
+        - - '244'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14766
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id008 [side_condition_14766]
+            function: side_condition_14766
+            sort: BOOL.Bool
+            occurrence: *id008
+          - []
+        - - '50'
+          - action:
+            - 14783
+            - - - *id002
+                - STRING.String
+          - []
+        - - '123'
+          - action:
+            - 14710
+            - - - *id002
+                - STRING.String
+          - []
+        - - '68'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14802
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - args:
+                  - - *id002
+                    - STRING.String
+                  next:
+                    default: null
+                    specializations:
+                    - - '1'
+                      - action:
+                        - 14803
+                        - - - *id002
+                            - STRING.String
+                      - []
+                    - - '0'
+                      - *id003
+                      - []
+                    bitwidth: 1
+                    sort: BOOL.Bool
+                    occurrence: &id009 [side_condition_14803]
+                  function: side_condition_14803
+                  sort: BOOL.Bool
+                  occurrence: *id009
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id010 [side_condition_14802]
+            function: side_condition_14802
+            sort: BOOL.Bool
+            occurrence: *id010
+          - []
+        - - '242'
+          - action:
+            - 14764
+            - - - *id002
+                - STRING.String
+          - []
+        - - '61'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14795
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id011 [side_condition_14795]
+            function: side_condition_14795
+            sort: BOOL.Bool
+            occurrence: *id011
+          - []
+        - - '107'
+          - action:
+            - 14693
+            - - - *id002
+                - STRING.String
+          - []
+        - - '255'
+          - action:
+            - 14772
+            - - - *id002
+                - STRING.String
+          - []
+        - - '99'
+          - action:
+            - 14832
+            - - - *id002
+                - STRING.String
+          - []
+        - - '24'
+          - action:
+            - 14761
+            - - - *id002
+                - STRING.String
+          - []
+        - - '253'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14770
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id012 [side_condition_14770]
+            function: side_condition_14770
+            sort: BOOL.Bool
+            occurrence: *id012
+          - []
+        - - '155'
+          - action:
+            - 14742
+            - - - *id002
+                - STRING.String
+          - []
+        - - '94'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14827
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id013 [side_condition_14827]
+            function: side_condition_14827
+            sort: BOOL.Bool
+            occurrence: *id013
+          - []
+        - - '83'
+          - action:
+            - 14815
+            - - - *id002
+                - STRING.String
+          - []
+        - - '16'
+          - action:
+            - 14747
+            - - - *id002
+                - STRING.String
+          - []
+        - - '152'
+          - action:
+            - 14739
+            - - - *id002
+                - STRING.String
+          - []
+        - - '5'
+          - action:
+            - 14782
+            - - - *id002
+                - STRING.String
+          - []
+        - - '103'
+          - action:
+            - 14689
+            - - - *id002
+                - STRING.String
+          - []
+        - - '112'
+          - action:
+            - 14699
+            - - - *id002
+                - STRING.String
+          - []
+        - - '72'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14808
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id014 [side_condition_14808]
+            function: side_condition_14808
+            sort: BOOL.Bool
+            occurrence: *id014
+          - []
+        - - '10'
+          - action:
+            - 14685
+            - - - *id002
+                - STRING.String
+          - []
+        - - '159'
+          - action:
+            - 14746
+            - - - *id002
+                - STRING.String
+          - []
+        - - '59'
+          - action:
+            - 14792
+            - - - *id002
+                - STRING.String
+          - []
+        - - '144'
+          - action:
+            - 14731
+            - - - *id002
+                - STRING.String
+          - []
+        - - '87'
+          - action:
+            - 14819
+            - - - *id002
+                - STRING.String
+          - []
+        - - '48'
+          - action:
+            - 14780
+            - - - *id002
+                - STRING.String
+          - []
+        - - '21'
+          - action:
+            - 14758
+            - - - *id002
+                - STRING.String
+          - []
+        - - '116'
+          - action:
+            - 14703
+            - - - *id002
+                - STRING.String
+          - []
+        - - '138'
+          - action:
+            - 14725
+            - - - *id002
+                - STRING.String
+          - []
+        - - '54'
+          - action:
+            - 14787
+            - - - *id002
+                - STRING.String
+          - []
+        - - '148'
+          - action:
+            - 14735
+            - - - *id002
+                - STRING.String
+          - []
+        - - '127'
+          - action:
+            - 14714
+            - - - *id002
+                - STRING.String
+          - []
+        - - '65'
+          - action:
+            - 14799
+            - - - *id002
+                - STRING.String
+          - []
+        - - '71'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14807
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id015 [side_condition_14807]
+            function: side_condition_14807
+            sort: BOOL.Bool
+            occurrence: *id015
+          - []
+        - - '57'
+          - action:
+            - 14790
+            - - - *id002
+                - STRING.String
+          - []
+        - - '108'
+          - action:
+            - 14694
+            - - - *id002
+                - STRING.String
+          - []
+        - - '32'
+          - action:
+            - 14778
+            - - - *id002
+                - STRING.String
+          - []
+        - - '80'
+          - action:
+            - 14812
+            - - - *id002
+                - STRING.String
+          - []
+        - - '106'
+          - action:
+            - 14692
+            - - - *id002
+                - STRING.String
+          - []
+        - - '137'
+          - action:
+            - 14724
+            - - - *id002
+                - STRING.String
+          - []
+        - - '6'
+          - action:
+            - 14793
+            - - - *id002
+                - STRING.String
+          - []
+        - - '126'
+          - action:
+            - 14713
+            - - - *id002
+                - STRING.String
+          - []
+        - - '241'
+          - action:
+            - 14763
+            - - - *id002
+                - STRING.String
+          - []
+        - - '1'
+          - action:
+            - 14684
+            - - - *id002
+                - STRING.String
+          - []
+        - - '82'
+          - action:
+            - 14814
+            - - - *id002
+                - STRING.String
+          - []
+        - - '49'
+          - action:
+            - 14781
+            - - - *id002
+                - STRING.String
+          - []
+        - - '140'
+          - action:
+            - 14727
+            - - - *id002
+                - STRING.String
+          - []
+        - - '17'
+          - action:
+            - 14753
+            - - - *id002
+                - STRING.String
+          - []
+        - - '25'
+          - action:
+            - 14768
+            - - - *id002
+                - STRING.String
+          - []
+        - - '60'
+          - action:
+            - 14794
+            - - - *id002
+                - STRING.String
+          - []
+        - - '133'
+          - action:
+            - 14720
+            - - - *id002
+                - STRING.String
+          - []
+        - - '122'
+          - action:
+            - 14709
+            - - - *id002
+                - STRING.String
+          - []
+        - - '111'
+          - action:
+            - 14698
+            - - - *id002
+                - STRING.String
+          - []
+        - - '102'
+          - action:
+            - 14688
+            - - - *id002
+                - STRING.String
+          - []
+        - - '162'
+          - action:
+            - 14750
+            - - - *id002
+                - STRING.String
+          - []
+        - - '151'
+          - action:
+            - 14738
+            - - - *id002
+                - STRING.String
+          - []
+        - - '245'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14767
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id016 [side_condition_14767]
+            function: side_condition_14767
+            sort: BOOL.Bool
+            occurrence: *id016
+          - []
+        - - '95'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14828
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id017 [side_condition_14828]
+            function: side_condition_14828
+            sort: BOOL.Bool
+            occurrence: *id017
+          - []
+        - - '96'
+          - action:
+            - 14829
+            - - - *id002
+                - STRING.String
+          - []
+        - - '69'
+          - action:
+            - 14804
+            - - - *id002
+                - STRING.String
+          - []
+        - - '58'
+          - action:
+            - 14791
+            - - - *id002
+                - STRING.String
+          - []
+        - - '145'
+          - action:
+            - 14732
+            - - - *id002
+                - STRING.String
+          - []
+        - - '64'
+          - action:
+            - 14798
+            - - - *id002
+                - STRING.String
+          - []
+        - - '53'
+          - action:
+            - 14786
+            - - - *id002
+                - STRING.String
+          - []
+        - - '115'
+          - action:
+            - 14702
+            - - - *id002
+                - STRING.String
+          - []
+        - - '156'
+          - action:
+            - 14743
+            - - - *id002
+                - STRING.String
+          - []
+        - - '109'
+          - action:
+            - 14695
+            - - - *id002
+                - STRING.String
+          - []
+        - - '149'
+          - action:
+            - 14736
+            - - - *id002
+                - STRING.String
+          - []
+        - - '20'
+          - action:
+            - 14757
+            - - - *id002
+                - STRING.String
+          - []
+        - - '27'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14774
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id018 [side_condition_14774]
+            function: side_condition_14774
+            sort: BOOL.Bool
+            occurrence: *id018
+          - []
+        - - '70'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14806
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id019 [side_condition_14806]
+            function: side_condition_14806
+            sort: BOOL.Bool
+            occurrence: *id019
+          - []
+        - - '2'
+          - action:
+            - 14756
+            - - - *id002
+                - STRING.String
+          - []
+        - - '86'
+          - action:
+            - 14818
+            - - - *id002
+                - STRING.String
+          - []
+        - - '81'
+          - action:
+            - 14813
+            - - - *id002
+                - STRING.String
+          - []
+        - - '160'
+          - action:
+            - 14748
+            - - - *id002
+                - STRING.String
+          - []
+        - - '118'
+          - action:
+            - 14705
+            - - - *id002
+                - STRING.String
+          - []
+        - - '92'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14825
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id020 [side_condition_14825]
+            function: side_condition_14825
+            sort: BOOL.Bool
+            occurrence: *id020
+          - []
+        - - '125'
+          - action:
+            - 14712
+            - - - *id002
+                - STRING.String
+          - []
+        - - '18'
+          - action:
+            - 14754
+            - - - *id002
+                - STRING.String
+          - []
+        - - '101'
+          - action:
+            - 14687
+            - - - *id002
+                - STRING.String
+          - []
+        - - '154'
+          - action:
+            - 14741
+            - - - *id002
+                - STRING.String
+          - []
+        - - '7'
+          - action:
+            - 14805
+            - - - *id002
+                - STRING.String
+          - []
+        - - '143'
+          - action:
+            - 14730
+            - - - *id002
+                - STRING.String
+          - []
+        - - '97'
+          - action:
+            - 14830
+            - - - *id002
+                - STRING.String
+          - []
+        - - '130'
+          - action:
+            - 14717
+            - - - *id002
+                - STRING.String
+          - []
+        - - '114'
+          - action:
+            - 14701
+            - - - *id002
+                - STRING.String
+          - []
+        - - '129'
+          - action:
+            - 14716
+            - - - *id002
+                - STRING.String
+          - []
+        - - '29'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14776
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id021 [side_condition_14776]
+            function: side_condition_14776
+            sort: BOOL.Bool
+            occurrence: *id021
+          - []
+        - - '240'
+          - action:
+            - 14762
+            - - - *id002
+                - STRING.String
+          - []
+        - - '105'
+          - action:
+            - 14691
+            - - - *id002
+                - STRING.String
+          - []
+        - - '150'
+          - action:
+            - 14737
+            - - - *id002
+                - STRING.String
+          - []
+        - - '3'
+          - action:
+            - 14777
+            - - - *id002
+                - STRING.String
+          - []
+        - - '74'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14810
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id022 [side_condition_14810]
+            function: side_condition_14810
+            sort: BOOL.Bool
+            occurrence: *id022
+          - []
+        - - '243'
+          - action:
+            - 14765
+            - - - *id002
+                - STRING.String
+          - []
+        - - '63'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14797
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id023 [side_condition_14797]
+            function: side_condition_14797
+            sort: BOOL.Bool
+            occurrence: *id023
+          - []
+        - - '254'
+          - action:
+            - 14771
+            - - - *id002
+                - STRING.String
+          - []
+        - - '91'
+          - action:
+            - 14824
+            - - - *id002
+                - STRING.String
+          - []
+        - - '52'
+          - action:
+            - 14785
+            - - - *id002
+                - STRING.String
+          - []
+        - - '85'
+          - action:
+            - 14817
+            - - - *id002
+                - STRING.String
+          - []
+        - - '28'
+          - args:
+            - - *id002
+              - STRING.String
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14775
+                  - - - *id002
+                      - STRING.String
+                - []
+              - - '0'
+                - *id003
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id024 [side_condition_14775]
+            function: side_condition_14775
+            sort: BOOL.Bool
+            occurrence: *id024
+          - []
+        - - '119'
+          - action:
+            - 14706
+            - - - *id002
+                - STRING.String
+          - []
+        - - '161'
+          - action:
+            - 14749
+            - - - *id002
+                - STRING.String
+          - []
+        - - '136'
+          - action:
+            - 14723
+            - - - *id002
+                - STRING.String
+          - []
+        - - '157'
+          - action:
+            - 14744
+            - - - *id002
+                - STRING.String
+          - []
+        - - '146'
+          - action:
+            - 14733
+            - - - *id002
+                - STRING.String
+          - []
+        bitwidth: 64
+        sort: MINT.MInt 64
+        occurrence: &id025 ['0', '1']
+      function: hook_INT_limb
+      sort: MINT.MInt 64
+      occurrence: *id025
+    - []
+  bitwidth: 32
+  sort: MINT.MInt 32
+  occurrence: &id026 [size, '1']
+function: hook_INT_size_int
+sort: MINT.MInt 32
+occurrence: *id026

@@ -1,0 +1,6 @@
+spec         | variant    | outcome    |     wall_s |   rss_mb
+--------------------------------------------------------------
+role-token   | with_keys  | unknown    |      92.51 |    784.4
+role-token   | no_keys    | unknown    |      90.63 |    780.9
+allowance    | with_keys  | unknown    |     113.68 |    826.7
+allowance    | no_keys    | unknown    |     118.87 |    817.8

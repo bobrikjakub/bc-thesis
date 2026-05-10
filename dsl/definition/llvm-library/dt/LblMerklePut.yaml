@@ -1,0 +1,241 @@
+default: null
+specializations:
+- - Lbl'Stop'MerkleTree'Unds'SERIALIZATION'Unds'MerkleTree{}
+  - action:
+    - 15610
+    - - - &id001 ['2']
+        - BYTES.Bytes
+      - - &id002 ['3']
+        - STRING.String
+  - []
+- - LblMerkleBranch{}
+  - args:
+    - - *id001
+      - BYTES.Bytes
+    next:
+      default: null
+      specializations:
+      - - '1'
+        - action:
+          - 15611
+          - - - &id003 ['1', '1']
+              - STRING.String
+            - - &id004 ['0', '1']
+              - MAP.Map
+            - - *id001
+              - BYTES.Bytes
+            - - *id002
+              - STRING.String
+        - []
+      - - '0'
+        - args:
+          - - *id001
+            - BYTES.Bytes
+          next:
+            default: null
+            specializations:
+            - - '1'
+              - action:
+                - 15612
+                - - - *id003
+                    - STRING.String
+                  - - *id004
+                    - MAP.Map
+                  - - *id001
+                    - BYTES.Bytes
+                  - - *id002
+                    - STRING.String
+              - []
+            - - '0'
+              - fail
+              - []
+            bitwidth: 1
+            sort: BOOL.Bool
+            occurrence: &id005 [side_condition_15612]
+          function: side_condition_15612
+          sort: BOOL.Bool
+          occurrence: *id005
+        - []
+      bitwidth: 1
+      sort: BOOL.Bool
+      occurrence: &id006 [side_condition_15611]
+    function: side_condition_15611
+    sort: BOOL.Bool
+    occurrence: *id006
+  - [MAP.Map, STRING.String]
+- - LblMerkleExtension{}
+  - args:
+    - - &id007 ['0', '1']
+      - BYTES.Bytes
+    - - *id001
+      - BYTES.Bytes
+    next:
+      default: null
+      specializations:
+      - - '1'
+        - action:
+          - 15613
+          - - - *id007
+              - BYTES.Bytes
+            - - &id008 ['1', '1']
+              - STRING.String
+            - - *id001
+              - BYTES.Bytes
+            - - *id002
+              - STRING.String
+        - []
+      - - '0'
+        - args:
+          - - *id007
+            - BYTES.Bytes
+          - - *id001
+            - BYTES.Bytes
+          next:
+            default: null
+            specializations:
+            - - '1'
+              - action:
+                - 15614
+                - - - *id007
+                    - BYTES.Bytes
+                  - - *id008
+                    - STRING.String
+                  - - *id001
+                    - BYTES.Bytes
+                  - - *id002
+                    - STRING.String
+              - []
+            - - '0'
+              - args:
+                - - *id007
+                  - BYTES.Bytes
+                - - *id001
+                  - BYTES.Bytes
+                next:
+                  default: null
+                  specializations:
+                  - - '1'
+                    - action:
+                      - 15615
+                      - - - *id007
+                          - BYTES.Bytes
+                        - - *id008
+                          - STRING.String
+                        - - *id001
+                          - BYTES.Bytes
+                        - - *id002
+                          - STRING.String
+                    - []
+                  - - '0'
+                    - fail
+                    - []
+                  bitwidth: 1
+                  sort: BOOL.Bool
+                  occurrence: &id009 [side_condition_15615]
+                function: side_condition_15615
+                sort: BOOL.Bool
+                occurrence: *id009
+              - []
+            bitwidth: 1
+            sort: BOOL.Bool
+            occurrence: &id010 [side_condition_15614]
+          function: side_condition_15614
+          sort: BOOL.Bool
+          occurrence: *id010
+        - []
+      bitwidth: 1
+      sort: BOOL.Bool
+      occurrence: &id011 [side_condition_15613]
+    function: side_condition_15613
+    sort: BOOL.Bool
+    occurrence: *id011
+  - [BYTES.Bytes, STRING.String]
+- - LblMerkleLeaf{}
+  - args:
+    - - &id012 ['0', '1']
+      - BYTES.Bytes
+    - - *id001
+      - BYTES.Bytes
+    next:
+      default: null
+      specializations:
+      - - '1'
+        - action:
+          - 15616
+          - - - *id012
+              - BYTES.Bytes
+            - - &id013 ['1', '1']
+              - STRING.String
+            - - *id001
+              - BYTES.Bytes
+            - - *id002
+              - STRING.String
+        - []
+      - - '0'
+        - args:
+          - - *id012
+            - BYTES.Bytes
+          - - *id001
+            - BYTES.Bytes
+          next:
+            default: null
+            specializations:
+            - - '1'
+              - action:
+                - 15617
+                - - - *id012
+                    - BYTES.Bytes
+                  - - *id013
+                    - STRING.String
+                  - - *id001
+                    - BYTES.Bytes
+                  - - *id002
+                    - STRING.String
+              - []
+            - - '0'
+              - args:
+                - - *id012
+                  - BYTES.Bytes
+                - - *id001
+                  - BYTES.Bytes
+                next:
+                  default: null
+                  specializations:
+                  - - '1'
+                    - action:
+                      - 15618
+                      - - - *id013
+                          - STRING.String
+                        - - *id012
+                          - BYTES.Bytes
+                        - - *id001
+                          - BYTES.Bytes
+                        - - *id002
+                          - STRING.String
+                    - []
+                  - - '0'
+                    - fail
+                    - []
+                  bitwidth: 1
+                  sort: BOOL.Bool
+                  occurrence: &id014 [side_condition_15618]
+                function: side_condition_15618
+                sort: BOOL.Bool
+                occurrence: *id014
+              - []
+            bitwidth: 1
+            sort: BOOL.Bool
+            occurrence: &id015 [side_condition_15617]
+          function: side_condition_15617
+          sort: BOOL.Bool
+          occurrence: *id015
+        - []
+      bitwidth: 1
+      sort: BOOL.Bool
+      occurrence: &id016 [side_condition_15616]
+    function: side_condition_15616
+    sort: BOOL.Bool
+    occurrence: *id016
+  - [BYTES.Bytes, STRING.String]
+sort: STRING.String
+occurrence: ['1']

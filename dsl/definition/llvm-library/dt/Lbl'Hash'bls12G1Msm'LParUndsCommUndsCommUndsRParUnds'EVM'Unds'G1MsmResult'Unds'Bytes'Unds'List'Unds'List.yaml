@@ -1,0 +1,73 @@
+args:
+- - &id001 ['1']
+  - BYTES.Bytes
+next:
+  default: null
+  specializations:
+  - - '1'
+    - action:
+      - 14644
+      - - - *id001
+          - BYTES.Bytes
+        - - &id002 ['2']
+          - LIST.List
+        - - &id003 ['3']
+          - LIST.List
+    - []
+  - - '0'
+    - args:
+      - - *id001
+        - BYTES.Bytes
+      next:
+        default: null
+        specializations:
+        - - '1'
+          - action:
+            - 14645
+            - - - *id001
+                - BYTES.Bytes
+              - - *id002
+                - LIST.List
+              - - *id003
+                - LIST.List
+          - []
+        - - '0'
+          - args:
+            - - *id001
+              - BYTES.Bytes
+            next:
+              default: null
+              specializations:
+              - - '1'
+                - action:
+                  - 14646
+                  - - - *id002
+                      - LIST.List
+                    - - *id003
+                      - LIST.List
+                    - - *id001
+                      - BYTES.Bytes
+                - []
+              - - '0'
+                - fail
+                - []
+              bitwidth: 1
+              sort: BOOL.Bool
+              occurrence: &id004 [side_condition_14646]
+            function: side_condition_14646
+            sort: BOOL.Bool
+            occurrence: *id004
+          - []
+        bitwidth: 1
+        sort: BOOL.Bool
+        occurrence: &id005 [side_condition_14645]
+      function: side_condition_14645
+      sort: BOOL.Bool
+      occurrence: *id005
+    - []
+  bitwidth: 1
+  sort: BOOL.Bool
+  occurrence: &id006 [side_condition_14644]
+function: side_condition_14644
+sort: BOOL.Bool
+occurrence: *id006

@@ -1,0 +1,29 @@
+default: fail
+specializations:
+- - LblAccessList'Unds'EVM-TYPES'Unds'TxType{}
+  - action:
+    - 14833
+    - []
+  - []
+- - LblBlob'Unds'EVM-TYPES'Unds'TxType{}
+  - action:
+    - 14834
+    - []
+  - []
+- - LblDynamicFee'Unds'EVM-TYPES'Unds'TxType{}
+  - action:
+    - 14835
+    - []
+  - []
+- - LblLegacy'Unds'EVM-TYPES'Unds'TxType{}
+  - action:
+    - 14836
+    - []
+  - []
+- - LblSetCode'Unds'EVM-TYPES'Unds'TxType{}
+  - action:
+    - 14837
+    - []
+  - []
+sort: STRING.String
+occurrence: ['1']

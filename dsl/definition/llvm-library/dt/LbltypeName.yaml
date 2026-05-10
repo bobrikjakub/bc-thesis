@@ -1,0 +1,620 @@
+default: null
+specializations:
+- - Lblabi'Unds'type'Unds'address{}
+  - action:
+    - 17479
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'array{}
+  - action:
+    - 17480
+    - - - ['1', '1']
+        - INT.Int
+      - - ['2', '1']
+        - STRING.String
+      - - ['0', '1']
+        - STRING.String
+  - [STRING.String, INT.Int, STRING.String]
+- - Lblabi'Unds'type'Unds'bool{}
+  - action:
+    - 17481
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes{}
+  - action:
+    - 17482
+    - - - ['0', '1']
+        - BYTES.Bytes
+  - [BYTES.Bytes]
+- - Lblabi'Unds'type'Unds'bytes1{}
+  - action:
+    - 17483
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes10{}
+  - action:
+    - 17484
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes11{}
+  - action:
+    - 17485
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes12{}
+  - action:
+    - 17486
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes13{}
+  - action:
+    - 17487
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes14{}
+  - action:
+    - 17488
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes15{}
+  - action:
+    - 17489
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes16{}
+  - action:
+    - 17490
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes17{}
+  - action:
+    - 17491
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes18{}
+  - action:
+    - 17492
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes19{}
+  - action:
+    - 17493
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes2{}
+  - action:
+    - 17494
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes20{}
+  - action:
+    - 17495
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes21{}
+  - action:
+    - 17496
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes22{}
+  - action:
+    - 17497
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes23{}
+  - action:
+    - 17498
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes24{}
+  - action:
+    - 17499
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes25{}
+  - action:
+    - 17500
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes26{}
+  - action:
+    - 17501
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes27{}
+  - action:
+    - 17502
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes28{}
+  - action:
+    - 17503
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes29{}
+  - action:
+    - 17504
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes3{}
+  - action:
+    - 17505
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes30{}
+  - action:
+    - 17506
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes31{}
+  - action:
+    - 17507
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes32{}
+  - action:
+    - 17508
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes4{}
+  - action:
+    - 17509
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes5{}
+  - action:
+    - 17510
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes6{}
+  - action:
+    - 17511
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes7{}
+  - action:
+    - 17512
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes8{}
+  - action:
+    - 17513
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'bytes9{}
+  - action:
+    - 17514
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int104{}
+  - action:
+    - 17515
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int112{}
+  - action:
+    - 17516
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int120{}
+  - action:
+    - 17517
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int128{}
+  - action:
+    - 17518
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int136{}
+  - action:
+    - 17519
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int144{}
+  - action:
+    - 17520
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int152{}
+  - action:
+    - 17521
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int16{}
+  - action:
+    - 17522
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int160{}
+  - action:
+    - 17523
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int168{}
+  - action:
+    - 17524
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int176{}
+  - action:
+    - 17525
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int184{}
+  - action:
+    - 17526
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int192{}
+  - action:
+    - 17527
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int200{}
+  - action:
+    - 17528
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int208{}
+  - action:
+    - 17529
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int216{}
+  - action:
+    - 17530
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int224{}
+  - action:
+    - 17531
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int232{}
+  - action:
+    - 17532
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int24{}
+  - action:
+    - 17533
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int240{}
+  - action:
+    - 17534
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int248{}
+  - action:
+    - 17535
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int256{}
+  - action:
+    - 17536
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int32{}
+  - action:
+    - 17537
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int40{}
+  - action:
+    - 17538
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int48{}
+  - action:
+    - 17539
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int56{}
+  - action:
+    - 17540
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int64{}
+  - action:
+    - 17541
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int72{}
+  - action:
+    - 17542
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int8{}
+  - action:
+    - 17543
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int80{}
+  - action:
+    - 17544
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int88{}
+  - action:
+    - 17545
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'int96{}
+  - action:
+    - 17546
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'string{}
+  - action:
+    - 17547
+    - - - ['0', '1']
+        - STRING.String
+  - [STRING.String]
+- - Lblabi'Unds'type'Unds'tuple{}
+  - action:
+    - 17548
+    - - - ['0', '1']
+        - STRING.String
+  - [STRING.String]
+- - Lblabi'Unds'type'Unds'uint104{}
+  - action:
+    - 17549
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint112{}
+  - action:
+    - 17550
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint120{}
+  - action:
+    - 17551
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint128{}
+  - action:
+    - 17552
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint136{}
+  - action:
+    - 17553
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint144{}
+  - action:
+    - 17554
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint152{}
+  - action:
+    - 17555
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint16{}
+  - action:
+    - 17556
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint160{}
+  - action:
+    - 17557
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint168{}
+  - action:
+    - 17558
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint176{}
+  - action:
+    - 17559
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint184{}
+  - action:
+    - 17560
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint192{}
+  - action:
+    - 17561
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint200{}
+  - action:
+    - 17562
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint208{}
+  - action:
+    - 17563
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint216{}
+  - action:
+    - 17564
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint224{}
+  - action:
+    - 17565
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint232{}
+  - action:
+    - 17566
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint24{}
+  - action:
+    - 17567
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint240{}
+  - action:
+    - 17568
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint248{}
+  - action:
+    - 17569
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint256{}
+  - action:
+    - 17570
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint32{}
+  - action:
+    - 17571
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint40{}
+  - action:
+    - 17572
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint48{}
+  - action:
+    - 17573
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint56{}
+  - action:
+    - 17574
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint64{}
+  - action:
+    - 17575
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint72{}
+  - action:
+    - 17576
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint8{}
+  - action:
+    - 17577
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint80{}
+  - action:
+    - 17578
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint88{}
+  - action:
+    - 17579
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+- - Lblabi'Unds'type'Unds'uint96{}
+  - action:
+    - 17580
+    - - - ['0', '1']
+        - INT.Int
+  - [INT.Int]
+sort: STRING.String
+occurrence: ['1']

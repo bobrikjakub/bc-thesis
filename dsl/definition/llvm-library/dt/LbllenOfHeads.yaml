@@ -1,0 +1,17 @@
+default: null
+specializations:
+- - Lbl'Stop'List'LBraQuot'typedArgs'QuotRBra'{}
+  - action:
+    - 17036
+    - []
+  - []
+- - LbltypedArgs{}
+  - action:
+    - 17037
+    - - - ['0', '1']
+        - STRING.String
+      - - ['1', '1']
+        - STRING.String
+  - [STRING.String, STRING.String]
+sort: STRING.String
+occurrence: ['1']

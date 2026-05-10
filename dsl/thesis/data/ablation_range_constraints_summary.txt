@@ -1,0 +1,10 @@
+spec                         | variant      | outcome    |     wall_s |   rss_mb
+------------------------------------------------------------------------------
+token-mint                   | with_ranges  | unknown    |      21.37 |    770.1
+token-mint                   | no_ranges    | failed     |     381.84 |    915.9
+simple-points                | with_ranges  | unknown    |      70.51 |    791.6
+simple-points                | no_ranges    | timeout    |       >600 |        0
+erc20-transfer               | with_ranges  | unknown    |      84.99 |    823.1
+erc20-transfer               | no_ranges    | failed     |     348.73 |    859.3
+reward-pool                  | with_ranges  | failed     |      91.23 |    806.0
+reward-pool                  | no_ranges    | timeout    |       >600 |        0

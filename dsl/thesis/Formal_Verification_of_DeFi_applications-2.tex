@@ -1,0 +1,1013 @@
+\documentclass[11pt,a4paper,oneside]{book}
+
+% Encoding and language
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{pdfpages}
+
+% Typography and layout
+\usepackage{microtype} % Helps fix badness issues automatically
+\usepackage{geometry}
+\usepackage{setspace}
+\geometry{
+    a4paper,
+    left=3cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=2.5cm
+}
+
+% Font
+\usepackage{lmodern} % More modern font than Computer Modern
+
+% Header and footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+% Formatting tools
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{graphicx}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{url, hyperref, cite}
+\usepackage{enumitem}
+\usepackage{multicol}
+
+% Spacing
+\onehalfspacing
+
+% Chapter formatting
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\huge\bfseries\centering}{}{0pt}{\Huge}
+
+% Section and subsection formatting
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{3ex plus 1ex minus .2ex}{2ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{2.5ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% Table of contents config
+\renewcommand{\cftchappresnum}{}
+\renewcommand{\cftchapaftersnum}{}
+
+% Fix paragraph spacing to avoid underfull hbox
+\setlength{\parskip}{0.5em} % adds space between paragraphs
+\setlength{\parindent}{1.5em} % indent first line
+
+% Better justification handling
+\microtypesetup{protrusion=true, expansion=true}
+
+% If needed in Scientific Part:
+\usepackage{caption} % for better control of captions
+\usepackage{float} % for precise figure placement
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{listings}
+\lstdefinestyle{dslstyle}{
+  language=Python,
+  basicstyle=\tiny\ttfamily,
+  keywordstyle=\color[rgb]{0.0,0.3,0.7}\bfseries,
+  stringstyle=\color[rgb]{0.5,0.1,0.1},
+  commentstyle=\color[rgb]{0.4,0.4,0.4}\itshape,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  xleftmargin=1.0em,
+  framexleftmargin=1.0em,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+}
+\lstdefinestyle{kstylethesis}{
+  basicstyle=\tiny\ttfamily,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  xleftmargin=1.0em,
+  framexleftmargin=1.0em,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  morecomment=[l]{//},
+  commentstyle=\color[rgb]{0.4,0.4,0.4}\itshape,
+  keywordstyle=\color[rgb]{0.0,0.3,0.7}\bfseries,
+  morekeywords={claim,requires,module,imports,endmodule,andBool,notBool,
+                keccak,true,false},
+}
+
+% Title page variables - CUSTOMIZE THESE
+\newcommand{\thesistitle}{Formal verification of DeFi applications}
+\newcommand{\authorname}{Jakub Bobrík}
+\newcommand{\authortitles}{} % or other titles
+\newcommand{\studyprogram}{B-INFO-3}
+\newcommand{\studyfield}{Informatics}
+\newcommand{\workplace}{Institute of Computer Engineering and Applied Informatics (FIIT)}
+\newcommand{\universityName}{Slovak Technical University}
+\newcommand{\facultName}{Faculty of Informatics and Information Technology}
+\newcommand{\city}{Bratislava}
+\newcommand{\supervisor}{doc. Ing. Kristián Košťál, PhD.}
+\newcommand{\submissiondate}{05/2026}
+\newcommand{\evidencenumber}{FIIT-16768-127117}
+\renewcommand{\bibname}{References} 
+
+
+% (Chapter)
+\titleformat{\chapter}
+  {\normalfont\Huge\bfseries\raggedright} % size and style
+  {\thechapter\quad}                      % Chapter number (e.g., "1")
+  {0pt}                                   % Distance between number and heading
+  {}                                      % Additional formatting before the heading
+
+%  (Section)
+\titleformat{\section}
+  {\normalfont\LARGE\bfseries\raggedright}
+  {\thesection\quad}
+  {0pt}
+  {}
+
+%  (Subsection)
+\titleformat{\subsection}
+  {\normalfont\Large\bfseries\raggedright}
+  {\thesubsection\quad}
+  {0pt}
+  {}
+
+
+
+
+  
+\begin{document}
+
+
+% Title page
+\begin{titlepage}
+    \centering
+    
+    {\Large \universityName}\\[0.5cm]
+    {\Large \facultName}\\[1cm]
+    
+    {\large \evidencenumber}\\[2cm]
+    
+    {\large \authorname}\\[0.5cm]
+    
+    {\LARGE \textbf{\thesistitle}}\\[1cm]
+    
+    {\large Bachelor's Thesis}\\[10cm]
+    
+    \vfill
+    
+    \begin{flushleft}
+    \begin{tabular}{ll}
+    Supervisor: & \supervisor \\
+    \end{tabular}
+    \end{flushleft}
+
+    \vspace{1cm}
+    {\large \submissiondate}
+    
+    \vfill
+    
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+\mbox{}
+\newpage
+
+\begin{titlepage}
+  \centering
+    \vspace*{1cm}
+    {\Large \universityName}\\[0.5cm]
+    {\Large \facultName}\\[1cm]
+    
+    {\large \evidencenumber}\\[2cm]
+    
+    {\large \authorname}\\[0.5cm]
+    
+    {\LARGE \textbf{\thesistitle}}\\[1cm]
+    
+    {\large Bachelor's Thesis}\\[1cm]
+    
+    \vfill
+    
+    \begin{flushleft}
+    \begin{tabular}{ll}
+    Study programme: & \studyprogram \\
+    Study field: & \studyfield \\
+    Workplace: & \workplace \\
+    Supervisor: & \supervisor \\
+    \end{tabular}
+    \end{flushleft}
+    
+    \vfill
+    
+    {\large \submissiondate}\\[0.5cm]
+    \newpage  
+\end{titlepage}
+
+\thispagestyle{empty}
+\mbox{}
+
+% Assignment page (PDF insert)
+\clearpage
+\includepdf[
+  pages=1,
+  pagecommand={\thispagestyle{empty}},
+  angle=0,
+  fitpaper=true
+]{assignment.pdf}
+\clearpage
+
+% Empty page after assignment (keep if you want the same structure)
+\newpage
+\thispagestyle{empty}
+\mbox{}
+
+% Declaration page
+\newpage
+\thispagestyle{empty}
+
+\vspace*{\fill} % push EVERYTHING below to the bottom
+
+\noindent
+I declare that I have prepared this work independently, based on consultations with supervisor and using the referenced literature and materials. I commit to indicating any use of artificial intelligence tools.
+
+\vspace{1.5cm}
+
+\noindent
+In \city, \rule{3cm}{0.4pt} \hfill \rule{4cm}{0.4pt}\\
+\phantom{In \city, }date \hfill signature\\[0.5cm]
+\hfill \authorname
+
+% Empty page after declaration
+\newpage
+\thispagestyle{empty}
+\mbox{}
+
+% Acknowledgments (optional)
+%\newpage
+%\thispagestyle{empty}
+%\vspace*{3cm}
+%\section*{Acknowledgments}
+
+%[Optional acknowledgments text here - thank your supervisor, family, colleagues, or anyone who helped with your work]
+
+% Empty page after acknowledgments
+%\newpage
+%\thispagestyle{empty}
+%\mbox{}
+
+% English annotation
+\newpage
+\thispagestyle{empty}
+
+\begin{flushleft}
+{\large \textbf{Annotation}}\\[0.25cm]
+
+\universityName\\
+\facultName\\[0.5cm]
+
+Degree course: \studyprogram\\
+Author: \authorname\\
+Bachelor's Thesis: \thesistitle\\
+Supervisor: \supervisor\\
+\submissiondate\\[1cm]
+\end{flushleft}
+
+This bachelor’s thesis addresses the correctness and security of decentralized finance (DeFi) smart contracts deployed on Ethereum. Because contracts operate on high-value assets in an immutable environment, any functional flaw may cause irreversible losses. Existing tools often rely on abstractions of EVM semantics, weakening the correspondence between verified properties and real on-chain execution.
+
+The thesis presents \textbf{bprover}, a domain-specific language (DSL) and compilation toolchain for KEVM-based formal verification. Users describe a contract call, symbolic inputs, expected execution outcome, and storage transitions in Python, JSON, or YAML; the toolchain automatically generates complete KEVM reachability claims, including ABI encoding and Keccak-256 storage-slot derivation. Verification is performed against compiled EVM bytecode under the full KEVM semantics.
+
+The prototype was evaluated on a representative set of claims spanning multiple property classes, including state-transition correctness, access control, nested-mapping updates, and multi-contract cross-call verification. Most claims were discharged by KEVM, while a small number produced intended proof failures that correctly identified authorization defects in deliberately flawed contracts. The results demonstrate that semantics-based verification grounded in executable EVM semantics is reproducible, accessible to developers without prior K expertise, and suitable as a foundation for pre-deployment contract verification.
+
+\newpage
+\thispagestyle{empty}
+\mbox{}
+
+% Slovak annotation (if applicable)
+\newpage
+\thispagestyle{empty}
+
+\begin{flushleft}
+{\large \textbf{Anotácia}}\\[0.25cm]
+
+\universityName\\
+\facultName\\[0.5cm]
+
+
+Študijný program: \studyprogram\\
+Autor: \authorname\\
+Bakalárska práca: \thesistitle\\
+Vedúci práce: \supervisor\\
+\submissiondate\\[1cm]
+\end{flushleft}
+
+Bakalárska práca sa zaoberá problémom overovania správnosti a bezpečnosti decentralizovaných finančných (DeFi) smart kontraktov na platforme Ethereum. Keďže kontrakty pracujú s hodnotnými aktívami v nemennom prostredí blockchainu, akákoľvek logická chyba môže viesť k nevratným finančným stratám. Existujúce nástroje pre statickú analýzu a testovanie často využívajú abstrahované modely EVM, čím oslabujú garanciu o reálnom správaní kontraktu.
+
+Práca predstavuje \textbf{bprover}, doménovo-špecifický jazyk (DSL) a kompilátor pre KEVM-based formálnu verifikáciu. Používateľ zapíše popis volania kontraktu, symbolické vstupy, očakávaný výsledok a zmeny storage v Pythone, JSONe alebo YAMLe; nástroj automaticky generuje kompletné KEVM reachability claimy vrátane ABI kódovania a derivácie storage slotov cez Keccak-256. Verifikácia prebieha na úrovni EVM bytekódu v rámci plnej KEVM sémantiky.
+
+Prototyp bol vyhodnotený na reprezentatívnej množine claimov pokrývajúcich viacero tried vlastností, vrátane korektnosti zmien stavu, riadenia prístupu, vnorených mappingov a verifikácie volaní medzi kontraktmi. Väčšina claimov bola dokázaná nástrojom KEVM, pričom niekoľko z nich produkovalo zámerné zlyhania dôkazu, ktoré správne identifikovali autorizačné defekty v úmyselne chybných kontraktoch. Výsledky potvrdzujú, že verifikácia na základe plnej vykonateľnej sémantiky EVM je reprodukovateľná, prístupná vývojárom bez znalosti K a využiteľná ako základ pre formálnu verifikáciu smart kontraktov pred nasadením.
+
+\newpage
+\thispagestyle{empty}
+\mbox{}
+
+% Table of contents
+\newpage
+\setcounter{page}{11} % Adjust based on your front matter pages
+\tableofcontents
+
+% Optional lists (comment if unneeded)
+ \newpage
+ \listoffigures
+ 
+ \newpage
+ \listoftables
+
+% Main content starts here
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Technical Abstract (1 point)
+\chapter*{Technical~Abstract}
+\addcontentsline{toc}{chapter}{Technical Abstract}
+% Technical abstract is a concise summary of the work, typically around 250 words.
+% It can be either structured (e.g., including sections such as purpose, methods, 
+% results, and conclusion) or unstructured. The goal is for the student to learn 
+% how to create a concise technical summary of their work.
+% Maximum: 0,5 page
+
+%[Write your technical abstract here - approximately 250 words covering purpose, methods, results, and conclusions in technical language for expert audience]
+
+Ethereum smart contracts that manage DeFi assets are immutable once deployed, so any logical defect persists indefinitely. Two practical obstacles have limited the adoption of formal verification in this setting: source-level and abstraction-based tools introduce a semantic gap between the verified model and the executed bytecode, and bytecode-level frameworks such as KEVM demand expertise in K that most contract developers do not have.
+
+This thesis develops \textbf{bprover}, a Python package that takes a structured description of a contract call — symbolic inputs, expected execution outcome, and storage transitions — and emits a complete KEVM reachability claim. The emitter resolves Solidity ABI call-data encoding, derives mapping slots via Keccak-256, attaches the range constraints required for symbolic arguments, and supports multi-contract scenarios through per-account \texttt{<accounts>} cells. Specifications can be authored in Python, JSON, or YAML.
+
+The toolchain was evaluated on 29 claims across 10 specification files covering five property classes: state-transition correctness, revert preservation, single-role and dual-role access control, nested-mapping updates, and multi-contract cross-call verification. Of the 29 claims, 27 were proved by KEVM and 2 produced the intended proof failures on deliberately defective contracts. A specification-effort comparison shows that the DSL is 1.5--2$\times$ more concise than the K source it generates. The results demonstrate that an emitter-based approach can preserve KEVM's semantic fidelity while removing the K-authoring barrier that has historically blocked practitioner use.
+
+\textbf{Keywords:} formal verification, DeFi, Ethereum, K Framework, KEVM, smart contracts, domain-specific language, reachability logic
+
+% Lay Summary (1 point)
+\chapter*{Lay~Summary}
+\addcontentsline{toc}{chapter}{Lay Summary}
+% Approximately 250 words, unstructured, for a general audience. Maximum: 0.5 page.
+
+Decentralized Finance (DeFi) is a new way of handling financial services such as lending, borrowing, and trading without traditional banks or intermediaries. These services are built using \textit{smart contracts}—computer programs that automatically execute transactions on the blockchain. However, once a smart contract is published, it cannot be changed, and any error or vulnerability in its code can lead to major financial losses. Many high-profile incidents have shown how costly these errors can be.
+
+This thesis focuses on making DeFi applications more secure and reliable by applying a mathematical approach called \textit{formal verification}. Instead of relying on testing or manual review, formal verification proves with logic that a program behaves exactly as intended. The work uses a framework known as the \textbf{K Framework}, together with its Ethereum-specific tool \textbf{KEVM}, to describe and check how smart contracts written in Solidity—the main programming language for Ethereum—should function.
+
+The result of this research is a prototype tool that can automatically verify the correctness of DeFi smart contracts and detect logical flaws before they are deployed. By improving the trustworthiness of blockchain software, this project contributes to safer and more transparent financial systems. It demonstrates how formal reasoning can help prevent costly errors and strengthen public confidence in decentralized technologies.
+
+% Introduction (2 points)
+\chapter{Introduction}
+% Students should outline the problem domain, highlighting its current challenges 
+% and guiding principles, and discuss the interdisciplinary aspects involved.
+% Maximum: 0,5 page
+
+%This chapter begins the main part of the thesis. In the introduction, provide an overview of the problem domain, state the motivation for solving the selected problem, and outline the overall intention of your project. Also describe the structure of the rest of the work.
+
+%[Expand this section to include:
+%- Problem domain overview
+%- Current challenges and guiding principles
+%- Interdisciplinary aspects
+%- Motivation for the work
+%- Overall project intention
+%- Structure of the thesis]
+
+\section{Problem Domain Overview}
+
+Blockchain technology has transformed the way digital transactions are executed by enabling secure, transparent, and decentralized systems without intermediaries. The idea of a smart contract, a program deployed on a blockchain that executes its own rules automatically, was first proposed by Nick Szabo in 1994~\cite{szabo1994smart} and was realized at scale on Ethereum, a general-purpose programmable blockchain. Among Ethereum's most impactful applications is \textbf{Decentralized Finance (DeFi)}, which provides open access to financial services such as lending, trading, and insurance through these contracts. Because deployed contracts cannot be altered, even minor programming errors or design flaws can result in severe vulnerabilities and substantial financial losses. Luu et al.\ \cite{luu2016making} were among the first to systematically characterize this threat landscape, demonstrating that widely-used Ethereum contracts are susceptible to bugs such as reentrancy, transaction-ordering dependence, and mishandled exceptions. Ensuring the correctness and security of DeFi smart contracts is therefore an urgent and technically challenging problem.
+
+\section{Current Challenges and Guiding Principles}
+
+Traditional software testing and code auditing methods are not sufficient for blockchain applications, as they cannot cover all possible execution paths or account for the immutability of deployed code. DeFi contracts frequently involve complex interactions, composability, and high-value transactions, making formal reasoning about their behavior indispensable. Current verification tools, such as \textbf{Securify}~\cite{tsankov2018securify} and \textbf{VerX}~\cite{permenev2020verx}, have made progress in automated analysis, yet they often rely on abstracted semantics that may not capture the full behavior of the Ethereum Virtual Machine (EVM). Source-level approaches, exemplified by \textbf{solc-verify} \cite{hajdu2019solcverify}, apply modular SMT-based reasoning using automated solvers such as Z3 \cite{demoura2008z3} to verify annotated Solidity code; however, the correspondence between source-level proofs and actual EVM execution depends entirely on the correctness of the Solidity compiler. This thesis is guided by the principle that formal verification---grounded in executable semantics at the bytecode level---can provide stronger, compiler-independent guarantees of correctness for critical financial applications.
+
+\section{Motivation for the Work}
+
+High-profile security breaches in DeFi have demonstrated that the lack of rigorous verification can lead to losses of millions of dollars. By applying formal verification grounded in executable EVM semantics, this work seeks to advance the dependability of blockchain infrastructures and encourage wider adoption of verified development practices in the Ethereum ecosystem.
+
+\section{Overall Project Intention}
+
+The primary goal of this thesis is to design and implement \textbf{bprover}, a DSL-to-KEVM compilation toolchain for bytecode-level formal verification of Ethereum smart contracts. Users express verification scenarios in Python, JSON, or YAML; the toolchain compiles these into complete KEVM reachability claims. The resulting system aims to provide a reproducible and extensible approach to ensuring contract correctness before deployment.
+
+\chapter{Problem Statement and Solution } % (35 points total)
+
+% Problem Statement (3 points)
+\section{Problem~Statement}
+% Students should demonstrate problem understanding in all its complexity and
+% outline it in a simple and concise manner. To this end, students should select
+% and apply modern computational analytical tools and techniques.
+% Range: 1-1.5 pages (per current FIIT guidelines)
+
+Smart contracts written in \textbf{Solidity} and executed on the \textbf{Ethereum Virtual Machine (EVM)} govern the transfer and management of digital assets without human intervention. Once deployed, the code becomes immutable, and any functional or logical flaw can lead to irreversible financial losses. Despite significant advances in static analysis and runtime testing, current verification techniques fail to guarantee full behavioral correctness of smart contracts under all possible execution conditions.
+
+The core problem addressed in this thesis is the absence of a formal, semantics-based framework that can rigorously verify the correctness properties of DeFi smart contracts at the level of the EVM. Existing tools such as Securify, Certora, and VerX provide valuable analysis but often abstract away from the complete operational semantics of Ethereum, leading to potential mismatches between verified models and actual execution behavior, with high-profile exploits attributable to such gaps having caused multi-billion-dollar losses \cite{atzei2017survey,qin2021flashloans}. This gap calls for a method that can verify contracts directly against executable semantics.
+
+To address this gap, this thesis grounds verification in the \textbf{K Framework}'s executable \textbf{KEVM} semantics, evaluates compiled EVM bytecode produced by \textbf{solc}, and exposes the resulting proof obligations through a \textbf{domain-specific language (DSL)} so that contract authors can specify properties without writing K directly.
+
+The outcome is a reproducible methodology and prototype verifier for ensuring the logical correctness of DeFi contracts before deployment.
+
+% Technical Literature Review (5 points)
+\section{Technical~Literature~Review}
+% Has this problem been tackled by other people / in other domains? Select and
+% evaluate technical literature and summarize most appropriate solutions, compare
+% their strengths and limitations.
+% Range: 1-1.5 pages
+
+\subsection{Current State of the Art}
+
+Tolmach et al.\ \cite{tolmach2020survey} map the evolution of formal specification and verification approaches for smart contracts, distinguishing between \textit{syntactic} tools that inspect source-code patterns and \textit{semantic} tools that reason about program meaning, and conclude that a deeper formal foundation is essential for sound and complete verification. Chen et al.\ \cite{smart2020audit} further show that even suboptimal but functionally correct contract code incurs substantial gas costs, reinforcing that both correctness and implementation quality carry real economic weight. Earlier work by Bhargavan et al.\ \cite{bhargavan2016formal} established the feasibility of machine-checked proofs for Ethereum contracts by translating EVM bytecode and Solidity into the F* proof assistant.
+
+\subsection{Existing Solutions and Approaches}
+
+\textit{Static analysis and fuzzing} tools detect vulnerability patterns but cannot prove correctness. Securify \cite{tsankov2018securify}, Slither \cite{feist2019slither}, and SmartCheck \cite{tikhomirov2018smartcheck} operate on Solidity source or bytecode via dataflow and control-flow analysis; Echidna \cite{grieco2020echidna} and Harvey \cite{wustholz2020harvey} generate concrete inputs to find invariant violations. Chaliasos et al.\ \cite{chaliasos2024smart} showed empirically that the majority of contracts flagged by automated tools are never exploited on-chain, raising questions about the practical precision of detection-only approaches.
+
+\textit{Model-checking and source-level verifiers} offer higher assurance. ZEUS \cite{kalra2018zeus} translates Solidity to LLVM IR for abstract interpretation; solc-verify \cite{hajdu2019solcverify} uses modular SMT-based reasoning on annotated Solidity; VeriSolid \cite{mavridou2019verisolid} models contracts as finite-state machines and compiles them into verified code. These tools provide strong source-level guarantees but their soundness depends on compiler fidelity.
+
+\textit{Formal semantics} approaches reason directly over EVM bytecode. Hirai \cite{hirai2017evm} and Grishchenko et al.\ \cite{grishchenko2018ethertrust} established the importance of bytecode-level reasoning; \textbf{KEVM} \cite{hildenbrandt2018kevm} realized this as a complete executable semantics within the K Framework. Jiao et al.\ \cite{jiao2020solidity} identified discrepancies between Solidity's source-level behavior and actual EVM execution, reinforcing the case for bytecode-level verification. Park et al.\ \cite{park2018fvevm,park2020eth2deposit} demonstrated KEVM's applicability to industrial-grade contracts, including the Ethereum 2.0 deposit contract. Tolmach et al.\ \cite{tolmach2022defi,tolmach2021compositional} extend formal methods to composable DeFi protocols, addressing inter-contract invariants; VerX \cite{permenev2020verx} provides scalable property verification but operates on abstractions of EVM semantics, sacrificing full semantic coverage.
+
+Wang et al.\ \cite{wang2026evmbench} introduce \textbf{EVMbench}, showing that frontier AI agents can autonomously discover and exploit smart contract vulnerabilities yet cannot produce machine-checkable correctness proofs, leaving the gap between pattern recognition and full formal reasoning unresolved.
+
+\subsection{Comparison and Categorization}
+
+Based on the surveyed literature, verification approaches fall into four groups:
+\begin{itemize}
+  \item \textbf{Static Analysis and Fuzzing Tools}: detect patterns and common vulnerabilities (e.g., Securify, Slither, SmartCheck, Echidna, Harvey) but cannot prove correctness.
+  \item \textbf{Symbolic Execution Tools}: explore paths under symbolic inputs to find violations (e.g., Manticore \cite{mossberg2019manticore}) but suffer from path explosion and lack soundness.
+  \item \textbf{Model-Based and Source-Level Verifiers}: verify properties via SMT solving on source-level models (e.g., VeriSolid \cite{mavridou2019verisolid}, solc-verify \cite{hajdu2019solcverify}), offering strong source-level assurance but depending on compiler fidelity.
+  \item \textbf{Formal Semantics and Logic-Based Tools}: define executable models of the EVM (e.g., KEVM \cite{hildenbrandt2018kevm}, VERISMART \cite{so2020verismart}), providing the strongest correctness guarantees at higher computational cost.
+\end{itemize}
+
+Across all approaches, a consistent trade-off emerges between usability, precision, and completeness: static analyzers are accessible but imprecise; formal methods are rigorous but demanding. Table~\ref{tab:tools_comparison} summarizes representative tools and their characteristics.
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of Smart Contract Verification Tools}
+\label{tab:tools_comparison}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|p{2.8cm}|p{2.8cm}|p{3.7cm}|p{4.1cm}|}
+\hline
+\textbf{Tool} & \textbf{Methodology} & \textbf{Strengths} & \textbf{Limitations} \\ \hline
+\textbf{Securify} & Static analysis & Fast, pattern-based vulnerability detection & May produce false positives; incomplete behavioral coverage \\ \hline
+\textbf{Slither} & Static analysis & Rich detector library; operates on Solidity AST & Pattern-based; cannot prove full correctness \\ \hline
+\textbf{Mythril} & Symbolic execution & Detects path-dependent bugs and reentrancy issues & Path explosion problem; limited scalability on large contracts \\ \hline
+\textbf{Manticore} & Symbolic execution & General-purpose; supports EVM and native binaries & Computationally expensive; requires expert configuration \\ \hline
+\textbf{Echidna} & Property-based fuzzing & Fast and practical; user-defined invariants & No soundness guarantee; coverage-limited \\ \hline
+\textbf{solc-verify} & Modular SMT (Solidity) & Modular invariant checking at source level & Relies on compiler correctness; limited inter-contract reasoning \\ \hline
+\textbf{ETHBMC} & Bounded model checking & Bytecode-level; uses Z3 for automated reasoning & Bounded only; may miss deep counterexamples \\ \hline
+\textbf{VeriSolid} & Correct-by-design FSM & Ensures correctness by construction using formal models & Reduced expressiveness for complex DeFi logic \\ \hline
+\textbf{VERISMART} & Abstract interpretation & High precision and provably sound safety verification & High computational cost and slower analysis \\ \hline
+\textbf{VerX} & Model checking & Automated and scalable property verification & Relies on abstracted EVM semantics, reducing completeness \\ \hline
+\textbf{KEVM} & Formal semantics in K & Fully executable semantics of the EVM; supports proofs and testing & Requires strong formal methods expertise; complex to apply \\ \hline
+\textbf{EVMbench} & LLM agent evaluation & Autonomous discovery and exploitation of real-world vulnerabilities & Cannot produce correctness proofs; pattern recognition only \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Identified Research Gap}
+
+Existing literature converges on a central challenge: while formal verification of smart contracts is possible, it remains largely inaccessible to developers who lack formal methods expertise. The K Framework's tools provide executable formal semantics capable of both verification and simulation, but the application of K-based semantics to high-level DeFi contracts remains underexplored. This thesis addresses that gap with three targeted contributions:
+\begin{itemize}
+  \item The \textbf{bprover DSL} removes the usability barrier: any developer can write a verification scenario in Python, JSON, or YAML without knowledge of K syntax.
+  \item The \textbf{multi-contract claim emitter} addresses the composability gap identified by Tolmach et al.\ \cite{tolmach2022defi,tolmach2021compositional}: cross-contract interactions within a single transaction can be specified and verified through a user-facing abstraction.
+  \item The \textbf{bug-detection case studies} respond to Chaliasos et al.\ \cite{chaliasos2024smart}'s finding that many automated flags are false positives — scenario-driven proof failure produces counterexamples that correspond to real execution paths rather than heuristic warnings.
+\end{itemize}
+
+% Solution Overview (7 points)
+\section{Solution~Overview}
+% Concisely explain problem solution. Students should be able to justify their
+% choice of techniques used to address the problem at hand, recognizing their
+% limitation and interdisciplinary reach.
+% Range: 2-3 pages
+
+The proposed solution addresses the lack of rigorous, semantics-based verification for Ethereum smart contracts by combining two goals that existing tools treat as mutually exclusive: verification against the full EVM semantics, and accessibility for developers without formal methods expertise. This combination is realized as \textbf{bprover}, structured around three layers: a user-facing specification format, an emitter that constructs KEVM reachability claims, and a thin proof-driver around the KEVM prover.
+
+\subsection{High-Level Approach and Methodology}
+
+At its core, the approach utilizes the \textbf{K Framework} \cite{rosu2010k} as the foundation for verifying the formal behavior of smart contracts. The theoretical underpinning reaches back to Hoare’s axiomatic semantics \cite{hoare1969axiomatic}, in which a triple $\{P\}\ C\ \{Q\}$ expresses that any execution of command $C$ starting from a state satisfying precondition $P$ terminates in a state satisfying postcondition $Q$. The K Framework generalizes this paradigm through \textit{matching logic} \cite{rosu2017matching}---a logical framework that unifies reachability, modal, and separation logic into a single system---making the K-derived program prover provably sound and relatively complete. \textbf{KEVM} provides a complete, formalized, executable semantics of the Ethereum Virtual Machine within K, serving as the reference model for contract execution in this work. The end-to-end workflow --- specification, emission, and proof --- is documented as a reproducible procedure in Section~\ref{sec:repro}.
+
+\subsection{DSL Structure}
+
+A \textbf{bprover} specification is a structured dictionary expressed in Python, JSON, or YAML. It contains four top-level sections.
+
+The \textbf{module} field names the generated K module.
+This allows multiple specification files to coexist within the same project without naming conflicts.
+
+The \textbf{symbols} table maps symbolic variable names to their EVM sort: either \texttt{address} (a 160-bit value representing an Ethereum account) or \texttt{uint256} (a 256-bit unsigned integer).
+These declarations drive automatic generation of the range constraints inserted into every claim’s \texttt{requires} block.
+
+The \textbf{layout} block describes the on-chain storage structure of the contract.
+For each state variable the user declares its slot number, type, and, for mappings, the key type.
+This information is used to derive Keccak-256 slot addresses for mapping entries and to construct the symbolic storage rewrite in the generated K claim.
+To avoid manual slot counting errors, \textbf{bprover} provides the \texttt{bprover import-layout} command, which reads a Solidity source file, queries the Solidity compiler for its storage layout output, and prints a ready-to-paste \texttt{layout} block in either Python or JSON format.
+
+The \textbf{claims} list contains one or more verification scenarios.
+Each claim specifies the function call under test (callee, caller, value, function signature, and typed arguments), a pre-state over named storage fields, a post-state describing the expected outcome and storage changes, and an optional list of additional \texttt{requires} constraints.
+The pre- and post-states are written using the same field names defined in the \texttt{layout} block, so the user reasons directly in terms of contract-level variable names rather than raw storage slots.
+
+\subsection{Justification of Chosen Methods and Tools}
+
+KEVM is chosen over source-level or abstraction-based tools for a fundamental reason: verification is performed against compiled EVM bytecode under the full operational semantics, so any proved property holds for the exact binary artifact that would be deployed on-chain.
+
+The DSL is justified by the accessibility problem: constructing a valid KEVM reachability claim manually requires knowledge of K cell configurations, the KEVM module system, ABI encoding, Solidity storage layout conventions, and Keccak-based slot computation.
+To illustrate the translation, consider a simple \texttt{mint} function that increments a token balance.
+The emitter first encodes the function call into an ABI-compliant byte sequence including the 4-byte function selector using the \texttt{\#abiCallData} combinator from the KEVM standard library.
+It then constructs the pre- and post-state storage rewrites as K map entries, with a symbolic remainder variable keeping all unrelated storage entries unconstrained.
+For each mapping entry such as \texttt{points[TO]}, it generates a Keccak-256 slot constraint that binds a fresh symbolic variable to the correct storage index, computed as the hash of the key concatenated with the mapping’s base slot number.
+Finally, it inserts range constraints for every symbolic variable declared in the \texttt{symbols} table, bounding addresses to $2^{160}$ and integers to $2^{256}$.
+All of these steps produce boilerplate that would otherwise have to be written and maintained manually for every claim.
+\textbf{bprover} encodes this generation logic once and reuses it across all specifications, exposing only the semantically meaningful choices to the user.
+Supporting three input formats (Python, JSON, YAML) accommodates different developer preferences without changing the underlying verification semantics.
+
+The multi-contract support further extends the tool’s reach: specifications can involve multiple interacting contracts, each with its own symbolic storage remainder, enabling cross-contract verification within a single transaction — a capability not previously accessible through a developer-facing DSL abstraction for KEVM.
+
+\subsection{Limitations and Interdisciplinary Aspects}
+
+The primary technical limitations of the current prototype are: (i) only single-transaction reachability claims are supported — multi-transaction invariants such as reentrancy or flash-loan atomicity require a different methodology; (ii) ABI type support covers only \texttt{address} and \texttt{uint256}, excluding dynamic types such as \texttt{bytes}, \texttt{string}, and arrays that appear in many real-world contracts; (iii) symbolic execution in KEVM scales poorly with contract complexity, and multi-contract scenarios can require several minutes per claim on a standard workstation.
+
+From an interdisciplinary perspective, the solution integrates \textbf{computer science}, \textbf{formal logic}, and \textbf{financial systems engineering}. It merges theoretical foundations of program semantics with practical requirements from blockchain development and financial technology, contributing to the long-term goal of secure and reliable decentralized finance.
+
+% Risk Assessment (2 points)
+\section{Risk Assessment}
+
+A structured SWOT analysis identifies the strategic position of the \texttt{bprover} approach with respect to the current landscape of smart contract verification tools.
+
+\subsection{Strengths}
+
+The primary strength is \textit{semantic fidelity}: verification is performed against compiled EVM bytecode under the complete KEVM semantics \cite{hildenbrandt2018kevm}, so any proved property holds for the exact binary artifact deployed on-chain — a strictly stronger guarantee than source-level or abstraction-based tools.
+The DSL interface eliminates the need for K expertise: the user writes structured Python, JSON, or YAML and obtains a complete proof obligation without writing K syntax, as ABI encoding, Keccak slot derivations, and range constraints are generated automatically.
+
+\subsection{Weaknesses}
+
+Only single-transaction reachability claims are supported; multi-transaction invariants such as reentrancy or flash-loan atomicity require a different methodology.
+ABI type support is currently limited to \texttt{address} and \texttt{uint256}, which excludes dynamic types appearing in many real-world contracts.
+Symbolic execution in KEVM scales poorly with contract complexity, and multi-contract scenarios can require several minutes per claim on a standard workstation.
+
+\subsection{Opportunities}
+
+The continuing growth of the DeFi ecosystem \cite{werner2021sok} increases both the financial incentive and regulatory pressure to adopt formal verification, creating demand for accessible tooling.
+Lemma libraries for common DeFi patterns (ERC-20 arithmetic, reentrancy guards) could significantly reduce proof times, and integration into CI/CD pipelines would make verification a routine step in smart contract development.
+
+\subsection{Threats}
+
+KEVM's actively evolving module interface may require corresponding updates to the code generator, creating a maintenance burden.
+Future Ethereum protocol upgrades introduce new opcodes that require KEVM updates before previously proved claims remain accurate.
+A broader adoption threat is the perception gap: many practitioners view formal verification as too expensive in time and expertise to be practical.
+
+\subsection{Risk Mitigation Strategy}
+
+Version drift and opcode changes are mitigated by storing the KEVM version and EVM schedule (e.g., \texttt{SHANGHAI}) in the project configuration; proofs are always replayed against the same semantics, and upgrading requires an explicit version bump with re-verification of affected specifications.
+The limited ABI type coverage is partially offset by the fact that the majority of core DeFi operations use only \texttt{address} and \texttt{uint256}; extension to further types is planned as the next development step.
+The perception gap is addressed by the DSL itself — reducing authorship effort from hundreds of lines of K to a compact structured file — and by the bug-detection case studies, which provide a concrete demonstration of value accessible to practitioners without a formal methods background.
+% Experimental Reproducibility and Integration (10 points)
+\section{Experimental Reproducibility and Integration}
+\label{sec:repro}
+
+This section documents the measures taken to ensure that the experimental results of this thesis are transparent and time-reproducible, in alignment with open science principles.
+
+\subsection{Reproducibility Approach}
+
+Three design decisions govern the reproducibility of this project. First, all sources — Solidity contracts, DSL specification files, generated K modules, and project configuration — are committed to a public repository as plain text. No proprietary tooling or binary-only artifacts are needed to inspect the verification methodology; the complete derivation from user-authored DSL to machine-checked proof is readable by any reviewer. Second, the KEVM version is stored explicitly in the project configuration file so that proofs are always replayed against the same semantics under which they were originally discharged. When the KEVM semantics evolve with each Ethereum protocol upgrade, the version pin can be updated explicitly and affected specifications regenerated, rather than experiencing silent behavioral changes. Third, pre-compiled \texttt{.bin-runtime} contract files and a pre-built KEVM definition are committed to the repository. This allows proof replay without re-running the Solidity compiler or performing a full KEVM compilation, which would otherwise require 30--60 minutes on a standard workstation. No confidentiality constraints apply to this project: all artifacts are disclosed without restriction.
+
+The runtime dependencies are Python 3.10 or newer, the KEVM executable with the KORE backend, and optionally PyYAML for YAML-format specifications. Step-by-step installation and project initialization instructions are provided in Appendix D (User Guide).
+
+\subsection{Verification Workflow}
+
+The \textbf{bprover} toolchain exposes a three-step workflow.
+First, \texttt{bprover emit} reads a DSL specification file and writes a self-contained K module containing all reachability claims; the output is human-readable and can be inspected or edited before proof submission.
+Second, \texttt{bprover compile} links the generated K module against the KEVM semantics and writes a compiled definition to disk; this step is required once per project and subsequent proof runs reuse the same definition.
+Third, \texttt{bprover prove} invokes the KEVM prover and reports each claim as proved (exit code 0) or failed (non-zero exit code with a counterexample trace); the prover output includes the final \texttt{<statusCode>} and \texttt{<storage>} cell values, enabling manual inspection of whether the post-state matches the specification.
+A detailed step-by-step walkthrough with concrete command-line invocations is provided in Appendix D (User Guide).
+
+\subsection{Open Science and CI/CD Integration}
+
+Every intermediate artifact produced during a proof run — the DSL source, the generated \texttt{.k} file, and the compiled KEVM definition — is retained on disk as plain text, making the complete derivation from user intent to machine-checked proof transparent and independently auditable.
+All specification and contract sources are committed to the repository without obfuscation or binary encoding, enabling independent re-analysis by future researchers.
+
+The \texttt{bprover prove} command exits with a non-zero status code on proof failure, making it directly compatible with standard CI/CD systems such as GitHub Actions, GitLab CI, and Jenkins.
+For projects that prefer not to run a full KEVM proof on every commit due to startup time, the recommended pattern is to commit the generated \texttt{.k} files alongside the DSL sources and verify their consistency by re-running \texttt{emit} and diffing the output automatically, while scheduling full KEVM proofs on a nightly or pre-release basis.
+
+\subsection{Hardware and Software Environment}
+
+All reported proof times were measured on the following platform:
+
+\begin{table}[h!]
+\centering
+\caption{Evaluation hardware and software environment.}
+\label{tab:env}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ll}
+\hline
+\textbf{Component} & \textbf{Value} \\
+\hline
+CPU & Apple M2 (8-core) \\
+RAM & 16\,GB unified memory \\
+OS  & macOS Tahoe 26.3.1 \\
+Python & 3.14.3 \\
+KEVM backend & KORE (Haskell) \\
+EVM schedule & SHANGHAI \\
+\hline
+\end{tabular}
+\end{table}
+
+Proof times are sensitive to the KEVM version, the available RAM, and the number of active background processes. Times reported below are wall-clock measurements with no other proof jobs running concurrently.
+
+\subsection{Per-Claim Runtime Summary}
+
+Table~\ref{tab:runtimes} reports wall-clock proof times (median of 3 runs) per specification file, measured both without gas accounting (\texttt{useGas~=~false}) and with gas accounting enabled (\texttt{useGas~=~true}). Proof times range from under 15 seconds for simple single-contract flat-storage claims to 311.5 seconds for the \texttt{vault} multi-contract specification, which requires KEVM to symbolically execute two complete EVM programs connected by a \texttt{CALL} instruction. Proof time does not depend solely on whether a specification is multi-contract: \texttt{buggytoken-mint} is a single-contract specification yet takes 120.7 seconds because KEVM must explore all execution paths before concluding that the claim fails, while \texttt{buggy-escrow}, despite involving two contracts, completes in 47.1 seconds. The dominant factor is the number and complexity of symbolic execution branches rather than the number of contracts involved. All claims completed within practical time limits on a standard laptop.
+
+\begin{table}[h!]
+\centering
+\caption{Proof times per specification file (wall clock in seconds, median of 3 runs, KORE backend). Multi-contract specs are marked with $\dagger$.}
+\label{tab:runtimes}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|c|r|r|}
+\hline
+\textbf{Specification} & \textbf{Claims} & \textbf{No gas (s)} & \textbf{With gas (s)} \\
+\hline
+\texttt{simple-points}              & 4  &  60.5 & 173.1 \\
+\texttt{simple-bank-withdraw}       & 2  &   9.8 &   9.9 \\
+\texttt{simple-escrow-cancel}       & 2  &  10.2 &  10.5 \\
+\texttt{token-mint}                 & 1  &  14.0 &  32.6 \\
+\texttt{buggytoken-mint}            & 1  & 120.7 & 172.2 \\
+\texttt{role-token}                 & 6  &  84.6 & 363.4 \\
+\texttt{allowance}                  & 6  & 103.0 & 261.4 \\
+\texttt{points-airdrop}$^{\dagger}$ & 2  & 110.4 & 108.1 \\
+\texttt{vault}$^{\dagger}$          & 4  & 311.5 & 211.8 \\
+\texttt{buggy-escrow}$^{\dagger}$   & 1  &  47.1 &  71.1 \\
+\hline
+\textbf{Total (29 claims)}          & 29 & 871.8 & 1414.1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Bounds of Reproducibility}
+
+Not every aspect of the evaluation is fully deterministic across environments. The following caveats apply:
+
+\textbf{Proof times:} Symbolic execution in KEVM is non-deterministic in the order it explores branches. Wall-clock times can vary by 20--50\% between runs on the same machine and by a larger margin across different CPU architectures or memory configurations.
+
+\textbf{Proof outcomes:} On the contrary, \textit{proof outcomes} (proved / failed) are deterministic: a claim that is proved will always be proved on the same KEVM version and EVM schedule, and a claim that fails will always produce the same counterexample. This is the property that matters for scientific reproducibility.
+
+\textbf{KEVM version sensitivity:} The KEVM semantics evolve with each Ethereum protocol upgrade. A claim proved under the SHANGHAI schedule may behave differently if re-run against a newer KEVM version that implements a different EVM revision. The KEVM version pin in \texttt{bprover.toml} is the authoritative source for which semantics the reported proofs were discharged against. Reproducing proofs under a different KEVM version requires updating the pin and re-running \texttt{bprover compile} from scratch.
+% Sustainability and Environmental Impact (5 points)
+\section{Sustainability and Environmental Impact}
+
+\subsection{Software Lifecycle and Maintenance}
+
+The \texttt{bprover} toolchain is developed as an open-source Python package following standard packaging conventions. Its long-term viability depends on several design decisions made during development. The package has no mandatory runtime dependencies beyond Python~3.10+ and the KEVM installation, which minimizes the likelihood of dependency rot — the gradual failure of a project as its transitive dependencies become incompatible or unmaintained.
+
+The code generator (\texttt{scripts/dsl\_emit.py}) produces plain K source text that can be read and manually edited by anyone familiar with K syntax. This transparency means that even if the \texttt{bprover} package itself becomes unmaintained, the generated K specifications remain fully usable as direct KEVM inputs. Users are not locked into a proprietary or binary format.
+
+Version pinning is the primary mechanism for long-term reproducibility. Each project stores the KEVM version identifier in its configuration file. When the KEVM semantics evolve — as they do with each new Ethereum protocol upgrade — users can update the pin explicitly and regenerate affected specifications, rather than experiencing silent behavioral changes.
+
+Documentation is provided at three levels: the project README describes installation and basic workflow; the thesis provides the scientific context and design rationale; and inline comments in \texttt{dsl\_emit.py} explain the derivation of non-obvious constructs such as Keccak storage slot formulas and ABI encoding. This three-level structure ensures that both end-users and future maintainers have sufficient context to understand and extend the tool.
+
+\subsection{Archiving and Long-term Access}
+
+The thesis and all associated source code are archived in the FIIT STU academic repository at the time of submission. The repository includes the full DSL source files, generated K specifications, contract source code, and compiled bytecode artifacts. Because all specification artifacts are text files, the repository is human-readable without any special tooling.
+
+Pre-built KEVM definition binaries committed to the repository enable proof replay without a full KEVM compilation, which can take 30--60 minutes on a standard workstation. This significantly lowers the bar for reviewers and future researchers who wish to reproduce individual proofs without investing in a complete KEVM build environment.
+
+\subsection{Environmental Impact of Formal Verification}
+
+Formal verification is computationally intensive. Symbolic execution explores multiple execution paths simultaneously, requiring substantially more computation than running a single concrete test. For the evaluation in this thesis, individual proof times ranged from a few seconds for simple single-contract claims to several minutes for multi-contract scenarios with branching control flow. The full evaluation suite requires approximately two to four hours of CPU time on a standard workstation.
+
+This cost should be considered in the context of the problem it solves. First, verification is a one-time activity performed before deployment, not a recurring operational cost. Second, the computational energy of running a verification suite is negligible compared to the energy consumed by the Ethereum network over the lifetime of a deployed contract. Third, a single critical smart contract vulnerability can cause financial losses in the range of millions to hundreds of millions of dollars \cite{atzei2017survey,qin2021flashloans}, which often triggers emergency interventions, chain activity spikes, and redeployment procedures that carry their own computational overhead. Pre-deployment verification is therefore energy-efficient in expected-value terms: the cost of a proof is vastly smaller than the expected cost of the exploits it prevents.
+
+The environmental footprint of the Ethereum network itself has decreased substantially with the transition from Proof-of-Work to Proof-of-Stake consensus in September 2022, reducing network energy consumption by an estimated 99.95\%. This change makes Ethereum-based smart contracts a considerably more environmentally sustainable platform for financial applications, further strengthening the case for investing in their correctness.
+
+\subsection{Scalability and Future Sustainability}
+
+The primary sustainability challenge for \texttt{bprover} is the scalability limitation of KEVM symbolic execution. As DeFi contracts grow in complexity — with more storage variables, more branching logic, and deeper cross-contract call trees — proof times increase in ways that can make the tool impractical for production use without further optimization.
+
+Three directions address this challenge in the medium term. First, a library of pre-proved lemmas for common DeFi patterns (ERC-20 arithmetic, reentrancy lock checks, overflow guards) would allow these sub-computations to be discharged without full symbolic exploration, significantly reducing proof times. This approach has precedent in KEVM-based industrial verification \cite{park2018fvevm}. Second, modular verification — proving individual functions in isolation and composing the proofs — would prevent the state space of one function from contaminating the verification of another. Third, cloud-based proof execution on high-core-count machines would reduce wall-clock time at the cost of increased energy use per proof run, a trade-off that individual projects would need to evaluate against their security requirements and resource budgets.
+% Employability (2 points)
+\section{Employability}
+
+This thesis provided training across several domains relevant to the software engineering job market.
+
+\textbf{Formal methods and program verification.}
+The project required a working understanding of reachability logic, symbolic execution, and the K Framework \cite{rosu2010k} — skills sought by smart contract audit firms such as Trail of Bits, Certora, and Runtime Verification, and by organizations developing high-assurance software in finance and critical infrastructure.
+
+\textbf{Blockchain and smart contract engineering.}
+Deep familiarity with the EVM bytecode model, Solidity storage layout, and ABI encoding is directly applicable to smart contract development and auditing roles in the DeFi and Web3 ecosystem.
+
+\textbf{Compiler and DSL design.}
+The translation pipeline from structured DSL input to K source demonstrates experience in language design and code generation, skills transferable to programming language tooling and static analysis roles.
+
+\textbf{Research and technical communication.}
+The project was conducted as original research and resulted in an IEEE-format paper, demonstrating the ability to communicate complex technical results to a specialist audience — a skill valued in research engineering positions.
+
+Collectively, the skills acquired position the author to contribute to organizations at the intersection of formal methods and software engineering, a niche growing as demand for provably correct software increases across regulated industries.
+% Teamwork, Diversity and Inclusion (2 points)
+\section{Teamwork, Diversity and Inclusion}
+
+This thesis was completed as an individual project under the supervision of doc.~Ing.~Kristián~Kosťál,~PhD.
+
+\textbf{Supervisory collaboration.}
+Regular consultations with the supervisor shaped research direction at key milestones — scoping the problem, identifying relevant literature, and reviewing design and thesis drafts — requiring clear communication of technical progress and integration of critical feedback.
+
+\textbf{Interdisciplinary communication.}
+The project spans formal methods, programming language theory, and financial technology. Working across these boundaries required translating concepts between disciplines; the DSL design is itself a product of this effort, deliberately shaped to match the mental model of a Solidity developer rather than a formal methods researcher.
+
+\textbf{Diversity and inclusion.}
+The accessibility gap in formal verification is a diversity issue: current tools require deep expertise that concentrates verification capability in a small group of specialists. The \texttt{bprover} DSL lowers this barrier, enabling a broader population of engineers to contribute to the security of decentralized financial systems \cite{werner2021sok}.
+
+\textbf{Project management.}
+The project was managed using a weekly schedule (Appendix~A) across a fifteen-week period, requiring proactive identification of technical blockers — including KEVM import failures and proof convergence issues — and adaptation of the work plan in response.
+% Conclusions (5 points)
+\chapter{Conclusions}
+
+\section{Summary of Contributions}
+
+This thesis presented the design, implementation, and evaluation of \texttt{bprover}, a DSL-to-KEVM compilation toolchain for formal verification of Ethereum smart contracts. The central motivation was the accessibility gap between the strong correctness guarantees offered by KEVM-based verification and the practical difficulty of writing KEVM reachability claims manually. Prior work has demonstrated that KEVM can verify real-world contracts at the bytecode level \cite{park2018fvevm,park2020eth2deposit}, but the expertise required to construct valid K claims has remained a barrier for the broader developer community.
+
+The toolchain addresses this gap through a structured domain-specific language that allows users to specify verification scenarios in Python, JSON, or YAML without writing any K syntax. The emitter (\texttt{bprover emit}) translates these specifications into complete K modules, automatically handling ABI call-data encoding, Keccak-256 storage-slot derivation, symbolic range constraints, and storage rewrite construction.
+
+Four measurable criteria were set for the project: (1) correctly generate valid KEVM claims from DSL input; (2) discharge those claims across a representative range of property classes; (3) reduce specification effort compared to writing K directly; and (4) be usable without prior K knowledge. All four criteria were met. The generated claims were proved by KEVM across five property classes — state-transition correctness, revert preservation, single-role and dual-role access control, and nested-mapping updates — with the DSL consistently more concise than the generated K source. Multi-contract cross-call verification was demonstrated for three contract pairs, including a vault-token pair with cross-contract revert propagation.
+
+\section{Technical Contributions}
+
+The primary technical contribution is the specification compiler itself. Writing a KEVM claim manually requires detailed knowledge of K cell configurations, the KEVM module system, ABI encoding specifications, Solidity storage layout conventions, and Keccak-based slot computation. The \texttt{bprover} emitter encodes all of this knowledge as reusable generation logic, making it available to any DSL author without requiring them to learn K.
+
+A secondary contribution is the multi-contract extension of the DSL. Each contract account receives an independent symbolic remainder variable, preventing Keccak slot constraints for one contract from bleeding into the state of another. This design enables bytecode-level cross-contract verification — a capability that, to the best of the author's knowledge, has not previously been provided through a user-facing DSL abstraction.
+
+The bug-detection case studies demonstrate an underappreciated property of scenario-based verification: a specification written to prove a correct contract automatically tests any contract that claims to implement the same interface. Swapping the bytecode artifact while keeping the specification constant reveals implementation defects through proof failure, turning the verification tool into a differential contract auditor — a capability that requires no additional test case writing.
+
+\section{Lessons Learned}
+
+Several technical lessons emerged during the development of the toolchain. The most practically significant is the sensitivity of KEVM proofs to storage layout accuracy: an off-by-one error in a base slot number results in a proof of the wrong storage location, with no visible error at the K level. This underscores the need for automated layout recovery as the most important near-term extension.
+
+The multi-contract case studies revealed that proof convergence in KEVM is substantially harder to achieve for cross-contract scenarios than for single-contract claims. The emitted K structure provides a sound starting point, but complex control flow in either contract can cause the proof search to branch in ways that require additional lemmas or side conditions. This represents the primary scalability boundary of the current prototype.
+
+\section{Future Work}
+
+Three directions appear most promising. First, automated recovery of the storage layout from the Solidity compiler's \texttt{--storage-layout} output would eliminate the most error-prone manual step. Second, lemma libraries for common DeFi patterns — ERC-20 arithmetic, reentrancy lock checks, and overflow guards — would reduce proof times for frequently verified code structures by providing pre-proved building blocks. Third, extending the DSL to express pairs of claims with a shared symbolic intermediate state would allow lightweight two-step sequence verification, partially addressing the single-call limitation without requiring a full transaction-sequence framework.
+
+\section{Engineering and Societal Impact}
+
+From an engineering perspective, the thesis contributes a concrete open-source tool that can be applied to real Solidity contracts and produces machine-checked proofs against the full EVM semantics. The tool is packaged to standard Python conventions and is fully reproducible from the committed repository state.
+
+From a societal perspective, the security of DeFi protocols has direct implications for financial inclusion and public trust in decentralized systems. High-profile exploits have collectively caused losses exceeding several billion dollars since 2016 \cite{atzei2017survey,qin2021flashloans}, and disproportionately affect users who lack the resources to recover. By making bytecode-level KEVM verification accessible to engineers without formal methods expertise, \texttt{bprover} contributes to a future in which rigorous pre-deployment verification is a routine part of smart contract development, rather than an exceptional measure reserved for the most critical or well-funded protocols.
+% Resume (ONLY IF YOU choose English thesis)
+\chapter{Resumé}
+
+Decentralizované financie (DeFi) predstavujú skupinu finančných protokolov realizovaných prostredníctvom smart kontraktov nasadených na blockchainovej platforme Ethereum. Tieto kontrakty automatizovane vykonávajú finančné operácie vrátane pôžičiek, obchodovania s tokenmi a správy kolaterálov bez centrálneho sprostredkovateľa, pričom celková hodnota nimi spravovaných aktív dlhodobo presahuje stovky miliárd dolárov. Zásadným technickým problémom je nemennosť smart kontraktov: po nasadení kódu na blockchain ho nie je možné opraviť ani aktualizovať. Každá logická chyba sa tak stáva trvalou a môže viesť k nevratným finančným stratám, čo demonštrujú viaceré vysokoprofilové bezpečnostné incidenty vrátane útoku na DAO v roku 2016 a série útokov na protokoly flash pôžičiek \cite{atzei2017survey,qin2021flashloans}. Tradičné metódy testovania a statickej analýzy nie sú pre smart kontrakty dostatočné, pretože nemôžu pokryť všetky možné vstupné hodnoty a stavy prostredia. Formálna verifikácia predstavuje matematicky podložený prístup, ktorý dokazuje správnosť programu pre všetky možné vstupy, a tvorí tak rigoróznu odpoveď na tieto obmedzenia.
+
+\textbf{Súčasný stav v oblasti.} Existujúce nástroje na verifikáciu smart kontraktov možno rozdeliť do štyroch kategórií: nástroje statickej analýzy a fuzzingu (Securify \cite{tsankov2018securify}, Slither \cite{feist2019slither}, Echidna \cite{grieco2020echidna}), nástroje symbolickej exekúcie (Manticore \cite{mossberg2019manticore}, Mythril), nástroje na overovanie modelov (ZEUS \cite{kalra2018zeus}, VerX \cite{permenev2020verx}) a nástroje formálnej sémantiky (KEVM \cite{hildenbrandt2018kevm}). Nástroje prvých troch kategórií majú spoločný problém: pracujú buď na abstrahovaných modeloch EVM, alebo na zdrojovej úrovni Solidity. V oboch prípadoch môže existovať rozdiel medzi overenými vlastnosťami a skutočným správaním bytekódu nasadeného na blockchaine, pretože korektnosť zdrojovej úrovne závisí od správnosti kompilátora Solidity. Existujú tri triedy nástrojov, ktoré pracujú priamo na úrovni bytekódu: EtherTrust \cite{grishchenko2018ethertrust}, Hiraiov formálny model EVM v Leme \cite{hirai2017evm} a predovšetkým KEVM \cite{hildenbrandt2018kevm}. KEVM poskytuje úplnú vykonateľnú sémantiku každého operačného kódu EVM a umožňuje dokazovať vlastnosti priamo nad kompilovaným bytekódom pomocou  logiky dosiahnuteľnosti. Nevýhodou zostáva vysoká technická náročnosť manuálnej konštrukcie KEVM tvrdení o dosiahnuteľnosti, ktorá si vyžaduje znalosť konfigurácie K buniek, modulového systému KEVM, ABI kódovania, konvencií rozloženia úložiska v Solidity a výpočtu Keccak-256 slotov. Táto bariéra odbornosti brani širokému praktickému nasadeniu KEVM verifikácie napriek jej silnej formálnej spoľahlivosti.
+
+\textbf{Navrhované riešenie.} Ústredným prínosom tejto práce je nástroj \textbf{bprover}, ktorý kompiluje špecifikácie verifikačného scenára zapísané v doménovo-špecifickom jazyku (DSL) do kompletných KEVM tvrdení dosiahnuteľnosti. DSL umožňuje používateľovi popísať cieľové volanie kontraktu, symbolické vstupy, predpoklady, očakávaný výsledok a relevantné zmeny úložiska v Pythone, JSONe alebo YAMLe bez toho, aby musel poznať syntax K. Nástroj funguje v troch krokoch. Po prvé, príkaz \texttt{bprover emit} preloží DSL súbor do K modulu obsahujúceho všetky tvrdenia dosiahnuteľnosti vrátane ABI kódovania, derivácie Keccak-256 slotov úložiska, generovania obmedzení rozsahu a konštrukcie prepisov úložiska. Po druhé, \texttt{bprover compile} prelinkuje vygenerovaný K modul so sémantikou KEVM a zapíše skompilovanú definíciu na disk. Po tretie, \texttt{bprover prove} odovzdá tvrdenia overovateľovi KEVM, ktorý ich prostredníctvom symbolickej exekúcie buď dokáže, alebo v prípade zlyhania poskytne konkrétnu protiukážku porušujúcu špecifikáciu. Nástroj podporuje aj multi-kontraktové scenáre, kde každý účastník transakcie dostáva vlastnú symbolickú zvyškovú premennú v bunke \texttt{<storage>}, čo zabraňuje rušeniu medzi úložiskami rôznych kontraktov počas dokazovania a umožňuje verifikáciu interakcií viacerých kontraktov v rámci jednej transakcie.
+
+Logickým základom celého prístupu je logika dosiahnuteľnosti formalizovaná v K rámci \cite{rosu2010k}, kde tvrdenie tvaru $\varphi \Rightarrow^\ast \psi$ tvrdí, že každé vykonávanie začínajúce v stave spĺňajúcom predpodmienku $\varphi$ nakoniec dosiahne stav spĺňajúci postpodmienku $\psi$. Tento formalizmus priamo zodpovedá Hoareovej axióme \cite{hoare1969axiomatic} a zaručuje úplnosť a korektnosť dokazovacej procedúry.
+
+\textbf{Vyhodnotenie.} Prototyp bol vyhodnotený na súbore špecifikačných súborov pokrývajúcich niekoľko tried vlastností: správnosť stavových prechodov, zachovanie revertu, jednoúčelové a dvojúčelové riadenie prístupu, operácie nad vnorenou mapou a multi-kontraktová verifikácia. Väčšina tvrdení bola dokázaná KEVM. Zostatok produkoval zámerné zlyhania dôkazu, ktoré správne identifikovali autorizačné defekty v úmyselne chybných kontraktoch (\texttt{BuggyToken}, \texttt{BuggyBank}, a \texttt{BuggyEscrow}). Prípadové štúdie detekcie chýb demonštrujú zaujímavú vlastnosť scenárovej verifikácie: rovnaká DSL špecifikácia použitá na dokázanie správneho kontraktu môže pri výmene bytekódového artefaktu odhaliť implementačný defekt cez zlyhanie KEVM dôkazu, pričom protiukážka priamo ukazuje, ktorý stav úložiska nie je v súlade so špecifikáciou. Analýza úsilia pri písaní špecifikácií ukazuje, že DSL je 1,3- až 1,9-krát stručnejší ako generovaný K zdrojový kód, čo potvrdzuje prínos automatizácie.
+
+\textbf{Obmedzenia a budúci vývoj.} Hlavné obmedzenia prototypu zahŕňajú: (i) podporu iba vlastnosti jednorázového volania, keďže multi-transakčné invarianty ako opakované vkladanie alebo atomicita flash pôžičiek si vyžadujú odlišnú metodológiu; (ii) obmedzenú podporu ABI typov, pretože aktuálne sú podporované iba typy \texttt{address} a \texttt{uint256}; (iii) obmedzenú škálovateľnosť symbolickej exekúcie pre komplexné kontrakty s mnohými vetveniami. Budúci vývoj by sa mal zamerať predovšetkým na zbierky pomocných predpokladov pokrývajúcich typické DeFi vzory a na rozšírenie DSL pre vyjadrenie dvojkrokových vlastností s použitím zdieľaného symbolického medzistavu, čím by sa čiastočne riešilo obmedzenie scenárov jednorázového volania.
+
+Táto práca demonštruje, že prístup založený na vykonateľnej sémantike EVM predstavuje reprodukovateľný a rozšíriteľný základ pre formálnu verifikáciu smart kontraktov, ktorý sprístupňuje KEVM verifikáciu na úrovni bytekódu vývojárom bez predchádzajúcich znalostí K alebo KEVM. Sprístupnením tejto technológie širšiemu okruhu vývojárov prispieva práca k dlhodobému cieľu, v ktorom je rigorózna verifikácia pred nasadením kontraktu štandardnou súčasťou procesu vývoja smart kontraktov, a nie výnimočným opatrením vyhradeným pre najkritickejšie alebo najlepšie financované protokoly.
+
+
+
+% Bibliography minimal 30 references and up to 70 allowed
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{IEEEtranDOI}
+\bibliography{references}
+
+
+% Appendices
+\newpage
+\appendix
+\renewcommand{\thepage}{A-\arabic{page}}
+\setcounter{page}{1}
+
+% --- Appendix / Attachment: Work schedule (weekly) ---
+\chapter{Work Schedule}
+\label{app:work-schedule}
+
+\noindent\textbf{Winter Semester (September -- December 2025)}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{2.8cm} p{10.8cm}}
+\hline
+\textbf{Period} & \textbf{Activities} \\
+\hline
+September 2025 &
+  Topic refinement and literature review of DeFi security risks and formal verification approaches.
+  Environment setup for K Framework and KEVM; first compilation and execution tests. \\
+October 2025 &
+  Study of KEVM configurations and reachability logic; execution of minimal hand-written claim examples.
+  Compilation of reference Solidity contracts; extraction of bytecode and ABI artifacts.
+  Design of the DSL format for call scenarios, symbolic inputs, and expected outcomes. \\
+November 2025 &
+  Implementation of the DSL parser and spec loader (Python/JSON/YAML).
+  Implementation of DSL-to-K translation: ABI-compliant calldata encoding, Keccak-256 storage slot derivation.
+  Storage modeling for nested mappings; generation of range constraints and key-disjointness constraints. \\
+December 2025 &
+  End-to-end symbolic verification for success and revert scenarios; constraint refinement and toolchain stabilization.
+  Resolution of module and parsing issues in generated K; return to symbolic execution after failed concrete-execution experiments.
+  Initial thesis writing; bibliography and citation updates; preparation of the first draft submission. \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{1em}
+\noindent\textbf{Summer Semester (February -- May 2026)}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{2.8cm} p{10.8cm}}
+\hline
+\textbf{Period} & \textbf{Activities} \\
+\hline
+February 2026 &
+  Extension of the toolchain to multi-contract verification scenarios.
+  Design and implementation of the \texttt{bprover import-layout} command for automatic storage layout recovery from compiler artifacts.
+  Expansion of the specification suite to cover multi-role access control and nested-mapping properties. \\
+March 2026 &
+  Bug detection case studies: specification of intentionally faulty contracts (\texttt{BuggyToken}, \texttt{BuggyEscrow}, \texttt{BuggyBank}).
+  Ablation experiments: range-constraint and key-disjointness variants; measurement of proof times and peak RSS under both gas-disabled and gas-enabled settings. \\
+April 2026 &
+  Writing of the scientific paper: background, DSL design, experimental setup, evaluation, related work, and comparison sections.
+  Specification effort analysis; line-count measurements; revision of evaluation claims to match collected data.
+  Continuation of thesis writing following the first submission: expansion of the solution overview, revision of the conclusions chapter, and integration of experimental results into the theoretical part. \\
+May 2026 &
+  Thesis finalization: revision of all chapters, Slovak resumé, appendices, and bibliography.
+  Formatting, proofreading, and preparation of the final submission package. \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{0.5em}
+\noindent
+\textbf{Statement on completion:}
+All planned activities were completed across both semesters. The toolchain supports DSL-to-K translation and symbolic verification of user-defined call scenarios under explicit constraints across several property classes and tiers of complexity (flat storage, multi-role/nested-mapping, and multi-contract). The thesis, scientific paper, and all appendices have been finalized and submitted.
+
+\chapter{Technical Documentation}
+
+\section*{Repository Structure}
+
+The digital part of this thesis is a self-contained Python package named \texttt{bprover}.
+The repository root contains the following top-level directories and files:
+
+{\footnotesize
+\begin{verbatim}
+dslko/
+|-- bprover/                          Python package -- toolchain core
+|   |-- cli.py                        CLI entry point (bprover command)
+|   |-- runner.py                     Subprocess utilities for KEVM
+|   `-- config.py                     Repository layout and path constants
+|-- scripts/                          Standalone helper scripts
+|   |-- dsl_emit.py                   DSL -> K code generator
+|   |-- compile_spec.py               Spec file loader (Python/JSON/YAML)
+|   |-- measure_proofs.sh             Runtime/RSS measurement (useGas false)
+|   |-- measure_proofs_withgas.sh     Runtime/RSS measurement (useGas true)
+|   |-- ablation_range_constraints.sh Range-constraints ablation experiment
+|   `-- ablation_key_disjointness.sh  Key-disjointness ablation experiment
+|-- contracts/                        Solidity source files for all contracts
+|   |-- SimpleBank.sol                Simple deposit/withdraw pattern
+|   |-- SimpleEscrow.sol              Conditional fund release with deadline
+|   |-- Token.sol                     Basic ERC-20 token
+|   |-- Allowance.sol                 ERC-20 with transferFrom allowance
+|   |-- RoleToken.sol                 Token with role-based minting
+|   |-- SimplePoints.sol              Multi-user reward points mapping
+|   |-- PointsAirdrop.sol             Batch token distribution to users
+|   |-- RewardPool.sol                Staking reward pool (two-contract)
+|   |-- SimpleVault.sol               Token vault with invest/withdraw
+|   |-- BuggyBank.sol                 Reentrancy-vulnerable bank (bug case)
+|   |-- BuggyEscrow.sol               Escrow with access-control bug
+|   `-- BuggyToken.sol                Token with unrestricted minting bug
+|-- specs/                            KEVM proof specifications
+|   |-- verification.k                Shared KEVM lemmas and module imports
+|   |-- *.py / *.json                 DSL specifications (input to bprover)
+|   |-- *.k                           Generated KEVM claim files (output)
+|   |-- withGas/                      Copies of specs with useGas = true
+|   |-- range-constraints-experiment/ Specs with #rangeAddress/#rangeUInt removed
+|   `-- key-disjointness-experiment/  Specs with key-disjointness constraints removed
+|-- definition/                       Pre-compiled KEVM definition (build artifact)
+|-- thesis/                           Thesis and scientific paper sources
+|   |-- Formal_Verification_of_DeFi_applications-2.tex   Thesis document
+|   |-- scientific_part_new.tex       Scientific paper (conference submission)
+|   |-- references.bib                BibTeX bibliography
+|   `-- data/                         Measurement CSV files (proof times, RSS)
+`-- pyproject.toml                    Python package configuration
+\end{verbatim}
+}
+
+\noindent\textbf{bprover/} contains the installable Python package.
+\texttt{cli.py} defines all subcommands (\texttt{init}, \texttt{new-spec}, \texttt{emit}, \texttt{compile}, \texttt{prove}, \texttt{import-layout}) and wires them to the underlying utilities.
+\texttt{runner.py} wraps subprocess calls to \texttt{kompile} and \texttt{kprove} so that output, exit codes, and environment variables are handled uniformly.
+\texttt{config.py} provides the \texttt{ProjectLayout} dataclass, which resolves all standard paths (specs directory, contracts directory, build output) relative to the repository root.
+
+\noindent\textbf{scripts/} contains the code generation pipeline and measurement infrastructure.
+\texttt{dsl\_emit.py} is the core translator: it accepts a DSL dictionary and produces a complete K module string, handling calldata encoding, storage map construction, Keccak slot expressions, range constraints, and key-disjointness constraints.
+\texttt{compile\_spec.py} is a thin loader that reads a user spec from a \texttt{.py}, \texttt{.json}, or \texttt{.yaml} file into a Python dictionary for \texttt{dsl\_emit.py}.
+The four shell scripts collect wall-clock time and peak RSS for all proof runs; the two ablation scripts additionally compare a baseline spec against a variant with selected constraint classes removed.
+
+\noindent\textbf{contracts/} holds the Solidity sources for all twelve contracts used in the evaluation.
+Contracts prefixed \texttt{Buggy} contain intentional defects whose detection was used to validate the soundness of the toolchain.
+
+\noindent\textbf{specs/} holds all proof artefacts.
+Each contract is represented by a DSL source file (\texttt{.py} or \texttt{.json}), a generated KEVM spec (\texttt{.k}), and a storage layout JSON (\texttt{.json}) produced by \texttt{solc}.
+The three subdirectories (\texttt{withGas/}, \texttt{range-constraints-experiment/}, \texttt{key-disjointness-experiment/}) contain modified copies of selected specs used in the ablation studies.
+\texttt{verification.k} provides shared lemmas (integer arithmetic, byte-array helpers) imported by every spec module.
+
+\noindent\textbf{definition/} contains the pre-compiled KEVM Haskell and LLVM backends.
+This directory is a build artefact generated once by \texttt{kompile} and is not part of the source tree; it is included in the repository to make proof runs reproducible without a full KEVM build.
+
+\noindent\textbf{thesis/data/} stores the raw CSV files produced by the measurement scripts.
+These files are the direct source of all tables and figures in the evaluation section of the scientific paper.
+
+\section*{Key Functions in \texttt{dsl\_emit.py}}
+
+\begin{itemize}
+  \item \texttt{load\_code\_hex(artifact\_path)} --- reads a \texttt{.bin-runtime} file and returns its hex content as a string for injection into the KEVM \texttt{<program>} cell.
+  \item \texttt{keccak\_slot\_expr(key, slot)} --- generates the K constraint expression that equates a symbolic variable to the Keccak-256 hash of the ABI-encoded key concatenated with the base slot number.
+  \item \texttt{normalize\_storage\_map(storage, layout)} --- converts DSL storage keys (e.g., \texttt{"points[TO]"}) into K storage bindings, resolving mapping key expressions to Keccak slot variables.
+  \item \texttt{auto\_requires(symbols)} --- generates \texttt{\#rangeAddress} and \texttt{\#rangeUInt(256, v)} constraints for all symbols based on their declared EVM sort.
+  \item \texttt{storage\_uniqueness\_constraints(slot\_vars)} --- generates \texttt{K\_A =/=Int K\_B} constraints for all pairs of symbolic Keccak slot variables within a claim to prevent aliasing.
+  \item \texttt{emit\_single\_call\_claim(claim, spec)} --- top-level function that combines all translation steps and returns a complete K claim string for a single-contract scenario.
+  \item \texttt{emit\_multicontract\_claim(claim, spec)} --- handles multi-contract scenarios, assembling a \texttt{<network>} cell with multiple \texttt{<account>} entries and per-account storage rewrites.
+\end{itemize}
+
+\chapter{Digital Media Contents}
+
+\section*{Quick Start}
+
+\textbf{1. Install bprover:}
+\begin{verbatim}
+git clone <repo-url> dslko && cd dslko
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e . && pip install pyyaml
+\end{verbatim}
+
+\textbf{2. Initialize a new project:}
+\begin{verbatim}
+bprover init myproject
+cd myproject
+\end{verbatim}
+
+\textbf{3. Create a specification template:}
+\begin{verbatim}
+bprover new-spec MyContract
+\end{verbatim}
+Edit the generated \texttt{my-contract.py} to describe your contract.
+
+\textbf{4. Run the verification pipeline:}
+\begin{verbatim}
+bprover emit --spec my-contract.py \
+             --out  my-contract.k
+bprover compile --spec my-contract.k
+bprover prove   --spec my-contract.k
+\end{verbatim}
+A zero exit code means all claims proved. A non-zero exit code means at least one claim failed; inspect the prover output for the counterexample path.
+
+\section*{DSL Reference}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\caption{Top-level DSL keys and their semantics.}
+\begin{tabular}{p{3cm} p{8.5cm}}
+\hline
+\textbf{Key} & \textbf{Semantics} \\
+\hline
+\texttt{module}   & K module name (e.g., \texttt{"MY-SPEC"}) \\
+\texttt{imports}  & List of K modules to import; always include \texttt{"VERIFICATION"} \\
+\texttt{artifact} & \texttt{\{"bin\_runtime\_file": "path/to/Contract.bin-runtime"\}} \\
+\texttt{symbols}  & Map from symbol name to EVM sort: \texttt{"address"} or \texttt{"uint256"} \\
+\texttt{layout}   & Storage layout descriptor; see below \\
+\texttt{pin\_entry}& If \texttt{true}, adds \texttt{<pc> 0} constraint (default \texttt{true}) \\
+\texttt{useGas}   & If \texttt{false}, disables gas accounting (default \texttt{true}) \\
+\texttt{claims}   & List of claim objects \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Layout descriptor:} each entry maps a Solidity state variable name to \texttt{\{"slot": N, "value": "type"\}}. For mappings, add \texttt{"key": "type"} to declare the key type.
+
+\noindent\textbf{Claim object keys:} \texttt{name} (string), \texttt{pre} (pre-state with \texttt{storage} sub-map), \texttt{call} (with \texttt{from}, \texttt{to}, \texttt{value}, \texttt{fn}, \texttt{args}), \texttt{post} (with \texttt{status}: \texttt{"success"} or \texttt{"revert"}, and \texttt{storage} sub-map), \texttt{requires} (list of additional K boolean expressions).
+\end{document}
